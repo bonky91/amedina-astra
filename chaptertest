@@ -1,0 +1,17 @@
+;(async()=>{
+save.fx=false
+await Promise.all([lords,plateArt,...atlas,...artUnits].map(p=>p.decode()))
+let c=buildNo-1
+for(let i=10*c;i<10*c+10;i++){
+ start(i,i%10===8,0,c+1)
+ for(let p of g.pads.filter(q=>!q.s)){g.team[0].mana=900;buy(p,g.D?0:c,3)}
+ if(i%10===9)g.w=g.max-1
+ wave()
+ for(let j=0;j<90&&!g.end;j++)step(.05)
+ draw()
+ assert(g.mon.every(m=>Number.isFinite(m.hp)&&Number.isFinite(m.x)))
+ assert(g.pads.every(p=>!p.u||Number.isFinite(p.u.wait)))
+ for(let end of [true,false]){let {duo}=meeting(i,end);assert(duo.every(([n,t])=>cast[n]&&t),i)}
+}
+console.log("Chapter "+buildNo+" OK")
+})()

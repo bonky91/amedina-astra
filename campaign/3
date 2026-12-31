@@ -1,0 +1,70 @@
+forks[21]='26 42 36 70 48 94 56 105 74 123 82 135/99 35 103 58 116 84 110 99 85 121 82 135/176 43 166 62 157 97 147 109 132 115 93 125 82 135|86 142 101 153 103 177 102 199'
+function reefBoard(){
+ let pts=[[109,498],[377,429],[747,373],[209,714],[989,660],[387,859],[725,827],[386,1065],[762,1065]]
+ return {paths:network(21),pads:pts.map(([x,y])=>({x:x/2.805,y:y/2.805,s:0}))}}
+function reefSurface(){
+ if(g.i!==21)return
+ for(let j=0;j<20;j++){let t=g.t+j*1.27,x=(j*191+38)%310+45,y=329+(j*59%139)
+ ctx.beginPath();ctx.ellipse(x,y,7+Math.sin(t)*3,2,0,.4,2.5);ctx.strokeStyle='#e2ffff68';ctx.lineWidth=.8;ctx.stroke()}
+ for(let j=0;j<3;j++){let a=g.paths[j].points[0];for(let z=0;z<3;z++){
+ ctx.beginPath();let t=g.t*1.6+z*2.09;ctx.arc(a.x,a.y-6,17,t,t+1.6);ctx.strokeStyle='#dd97ff';ctx.lineWidth=1.6;ctx.stroke()}}
+}
+function reefPad(p,sel){
+ if(p===sel)circle(p.x,p.y,22,'#fff6b8',2)
+ if(!p.u){rect(p.x-6,p.y-1,12,2.7,'#ffec9e');rect(p.x-1.4,p.y-5.8,2.8,12,'#ffec9e')}
+ else ally(p,sel)}
+scenes16[24]=[28,'Lass den Zweig treiben. Einmal bis zur Brücke und wieder zurück.','Er schwimmt bergauf! Woher wusstest du das?','Meine Seekarten zeigen seit gestern alle zehn Sekunden eine andere Küste. Der Strudel atmet. Nutze die letzte Flut.']
+Object.assign(replies16,{
+20:[17,'Ein Brief für die Leuchtfeuerwache. Auf dem Siegel klebt Salz aus der Wüste.','Kennst du eine Abkürzung?','Drei sogar. Such die Höhle, die zuerst Luft holt.'],
+21:[28,'Du hast meine Messbojen gerettet. Eine davon hat im Takt der Flut gegen die Pfeiler geschlagen.','Alle drei Höhlen münden in denselben Strudel?','Ja. Und seit gestern spuckt er Post aus. Mara braucht den Brief, bevor das Feuer erlischt.'],
+22:[15,'Das Glas sitzt. Dreh dich um, dort fährt die Fähre.','Warum leuchtet ihr Kiel?','Weil ich ihr von unten leuchte. Im Hafen siehst du, was ich meine.'],
+23:[15,'Als Kind wollte ich auf diesem Schiff anheuern. Es sank vor dreißig Jahren.','Und jetzt segelt es auf dem Grund.','Jorek hat es gebaut. Folge der Furt zu seiner Werft.'],
+24:[28,'In den letzten zwei Sekunden kehrt sich der Strom um. Dann treibt der Riese von dir weg.','Und wenn ich einen Anker werfe?','Dann bleibt seine Krone am selben Ort wie er. Jorek hat noch einen.'],
+25:[16,'Der Anker hält. Die Kette habe ich aus den Nägeln des Wracks geschmiedet.','Warum hast du einen Nagel aufgehoben?','Damit ich etwas habe, das ich eines Tages zurückbringen kann.'],
+26:[-1,'Zwei Unterschriften auf dem Brief. Über der zweiten hat sich das Papier aufgeraut.','Im Gegenlicht lese ich einen Titel. „Schildträger der Sieben“.'],
+27:[17,'Drei Spiegelungen, aber nur ein nasser Sattel. Merk dir das.','Und wie erkenne ich den echten Riesen?','Am Gold. Nebel kann glänzen, aber er trägt keine Krone.'],
+28:[3,'Du hast meine Strömung gegen mich gewendet. Jetzt gehört der Anker dir.','Was geschieht mit den Spiegelbildern?','Sie zerfallen in Quallen. Lass hinter der letzten Biegung noch Platz für ein Elementar.']})
+const tasks={}, badges=['','','Perlen','Runen','Federn','Zahnräder','Erinnerungen']
+function region(c,rows){rows.forEach(([name,mode,tip],j)=>tasks[10*c+j]={name,mode,tip})}
+region(2,[
+['Schilfnetz',0,'Das Netz hält die Vorhut zwei Sekunden auf.'],
+['Springflut',1,'Eine Flutwelle drängt alle drei Höhlenzüge zurück.'],
+['Leuchtfeuer',2,'Entfernt Schilde und macht Ziele verwundbar.'],
+['Hafenglocke',3,'Jeder getroffene Schatten gibt bis zu sechs Mal Mana.'],
+['Gegenstrom',1,'Kehre die Flut um, wenn der erste Läufer die Brücke erreicht.'],
+['Ankerkette',0,'Halte die Gruppe zusammen, bevor du Flächenschaden einsetzt.'],
+['Salzlicht',2,'Reiße die Nebelschilde der Vorhut ein.'],
+['Kronensog',4,'Die Turmglocken beschleunigen alle Verteidiger.'],
+['Wellenritt',5,'Deine Angreifer erhalten vier Sekunden Schutz.'],
+['Flutanker',6,'Halte die Krone im Blick. Während der letzten beiden Sekunden jeder Zehnerfolge läuft die Flut zurück.']])
+const targets16=split('Mindestens 15 Leben behalten|Zwei verschiedene Fallenwege nutzen|Ohne Nova gewinnen|Drei Ortszauber einsetzen|Mit zwei Elementen siegen|Eine Einheit auf Stufe 4 bringen|Mindestens zwölf Leben behalten|Mit höchstens sechs Türmen siegen|Mit mindestens acht Leben gewinnen|Bosskonter einsetzen und ohne ausgelöstes Siegel siegen')
+function earned16(){let a=g.team[0],ps=g.pads.filter(p=>p.u&&!p.s)
+return [a.hp>=15,new Set(g.choices||[]).size>=2||!forks[g.i]&&a.hp>=15,!g.novaUsed,g.uses>=3,new Set(ps.map(p=>p.u.k)).size>=2,ps.some(p=>p.u.l>=4),a.hp>=12,(g.most||0)<=6,a.hp>=8,g.counterUsed&&!g.cursed][g.i%10]}
+function goal16(i){return i%10===1&&!forks[i]?targets16[0]:targets16[i%10]}
+function book16(c){popup(badges[c],Array.from({length:10},(_,k)=>{let i=c*10+k;return '<div class="rule">'+(save.medals?.[i]?'◆ ':'◇ ')+label(i)+'<br>'+goal16(i)+'</div>'}).join(''),btn('Zurück','dlg.close()','wide'))}
+function chapter16(c){return tasks[10*c]?btn(badges[c]+' · '+Object.keys(save.medals||{}).filter(i=>Math.floor(i/10)===c).length+'/10','book16('+c+')','wide'):''}
+function regionPanel(){
+ let v=tasks[g.i];if(!v||g.phase)return ''
+ if(!g.active)return '<div class="rule">'+v.name+' · '+v.tip+'<br>◇ '+goal16(g.i)+'</div>'
+ if(v.mode===6)return ''
+ let cd=Math.ceil((g.chargeAt||0)-g.t)
+ return btn(v.name+(cd>0?' · '+cd+' s':''),'invoke16()','wide forestBtn',cd>0)}
+function invoke16(){
+ let v=tasks[g.i];if(!v||!g.active||g.phase||g.end||g.chargeAt>g.t||v.mode===6)return
+ g.chargeAt=g.t+13;g.uses=(g.uses||0)+1;let hits=0
+ if(v.mode===4)for(let p of g.pads)if(!p.s&&p.u){p.lock=0;p.bloom=g.t+6}
+ for(let m of g.mon)if(m.hp>0&&m.s===(g.D?1:0)){
+ if(v.mode===0){m.slow=g.t+2;m.factor=0;m.pin=g.t+2}
+ if(v.mode===1)m.d=Math.max(0,m.d-78)
+ if(v.mode===2){m.ward=0;m.mark=g.t+5;m.marker=-1}
+ if(v.mode===3&&hits++<6)g.team[0].mana+=4
+ if(v.mode===5)m.ward=g.t+4
+ g.shot.push({x:200,y:40,b:m.x,e:m.y,col:colors[(g.c+1)%7],life:.28})}
+ ping(734);ui()}
+function siteStart(){if(!tasks[g.i])return;g.chargeAt=0;if(g.trap!=null)(g.choices??=[]).push(g.trap)}
+function siteSpawn(m){
+ let t=tasks[g.i];if(!t||g.phase)return
+ if(g.spawn%4===2){if(t.mode===2)m.ward=g.t+5
+ if(t.mode===0||t.mode===1)m.speed*=1.22
+ if(t.mode===4||t.mode===3){m.hp*=1.25;m.max=m.hp;m.tank=true}}
+ if(g.w===g.max&&g.spawn===g.amount-1){m.hp*=1.6;m.max=m.hp;m.champion=true;m.tank=true}}

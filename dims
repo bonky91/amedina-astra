@@ -1,0 +1,6 @@
+for(let i=10;i<20;i++){let {pads,paths}=terrain(i,i===18)
+let ms=pads.slice(0,8).map((p,j)=>{
+let d=Math.min(...paths.flatMap(a=>Array.from({length:500},(_,k)=>dist(p,pos(a,a.len*k/499)))))
+let n=Math.min(...pads.filter(q=>q!==p).map(q=>dist(p,q)))
+return Math.round(d)+(n<63?'!'+Math.round(n):'')})
+console.log(i,ms.join(' '))}

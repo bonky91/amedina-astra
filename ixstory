@@ -1,0 +1,9 @@
+const afterIx=[null,
+[11,'Mein Fuß ist wieder frei! Der Schlamm hat mir sogar eine neue Zehe geschenkt.','Piri, an deiner Wurzel klebt Lehm mit einem Zeichen. Woher hast du den?','Von den Ruinen. Leg dein Ohr an die Steine. Aber erschrick nicht, wenn sie dir antworten.'],
+[-1,'Unter der siebten Hand ist ein winziger Ritter eingeritzt. Beim Abzeichnen merke ich, dass sein Handschuh fehlt.','Eine Glocke schlägt. Nur einmal. Der Ton kommt von der anderen Seite der Schlucht.'],
+[12,'Alle drüben! Ich kann die Seile wieder festzurren.','Wer hat die Glocke geläutet? Ich sah nur einen grauen Handschuh.','Dann hast du mehr gesehen als ich. Frag Piri am Schrein. Er erkennt jeden im Wald an seinem Schritt.'],
+[11,'Da ist er! Der dritte Schlag. Aber diesmal kommt er von oben.','Aus dem Dorf in den Wipfeln?','Steck mich in deine Kapuze. Ich kann gut klettern, aber ganz schlecht runtergucken.'],
+[12,'Die Kinder haben sich um schwarze Früchte gestritten. Ich habe sie alle vergraben.','Alle? Was hältst du hinter deinem Rücken?','Eine ist aufgebrochen. Schau, derselbe Ritter wie in deiner Zeichnung. Der Zweig soll euch zur Pyramide führen.'],
+[-1,'Die Hand unter den sechs anderen ist ein Panzerhandschuh. Genau wie der an der Brücke.','Er hat uns gewarnt. Warum hat jemand versucht, ihn aus dem Stein zu kratzen? Ich will den Smaragdenen selbst fragen.'],
+[1,'Du kommst wegen des Ritters. Sein Zeichen trägst du auf jeder Seite deines Buchs.','Er hat die Menschen an der Brücke gerettet. Weshalb fehlt sein Name?','Wenn ich ihn ausspreche, hört der Riss mit. Komm in den Garten. Dort verständigen wir uns anders.'],
+[1,'Du hast gewonnen. Doch behalte die Kristalle noch einen Augenblick.','Der Baumhüter ruft! Warum antwortest du ihm nicht?','Er hört mich nicht mehr. Zerschlage die drei Schattenwurzeln am Riss. Dann kann ich zu ihm durchdringen.']]

@@ -1,0 +1,6 @@
+python pack15
+python - <<'PY'
+s=open('Amedina-0.15.html').read().split('<script>')[-1].split('</script>')[0]
+open('live15','w').write(open('actual15').read()+s+open('actualend').read())
+PY
+node live15 2>&1 |cut -c1-220|head -18

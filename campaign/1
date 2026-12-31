@@ -1,0 +1,4 @@
+const scenes16={
+3:[26,'Leg deine Hand an das Seil. Spürst du die beiden Schläge?','Der zweite kommt aus der Schlucht. Wer läutet da unten?','Niemand mehr. Beim zweiten Schlag fliegen die Nachtflügel los. Lass die Glocke erst läuten, wenn sie über der Brücke sind.']}
+const replies16={
+3:[26,'Jetzt höre ich wieder den Wasserfall. Seit drei Tagen war alles still.','Dein Seil zittert noch. Soll ich es festbinden?','Lass es. Wer im Nebel den Schrein sucht, findet ihn am Klang. Nimm das kurze Ende mit.']}

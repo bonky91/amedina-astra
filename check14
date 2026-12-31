@@ -1,0 +1,7 @@
+set -e
+python make14; node --check game.js
+python check.py
+sed 's/buy(ps\[0\],0,1)/buy(ps[0],0,i==39?0:1)/;s/if(g.cd<=0/if(g.c===1\&\&g.mon.length>=3)qCast();if(g.curse>g.t)unseal();if(forest()\&\&g.mon.length>=4)ixCast();if(g.cd<=0/;s/if(!g.active)wave()/if(!g.active){if(i===0\&\&g.w===2)favor(true);if(ixPending())ixGift(1);wave()}/' run.js > sim14
+node sim14
+cat sim game.js verify > verify14; node verify14
+cat sim game.js logic > l14; node l14

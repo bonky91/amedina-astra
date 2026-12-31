@@ -1,0 +1,95 @@
+import json
+s=open('v11').read()
+def r(a,b):
+ global s
+ assert a in s,a
+ s=s.replace(a,b)
+def cut(a,b,t):
+ global s
+ p=s.index(a);s=s[:p]+t+'\n'+s[s.index(b,p):]
+npc={}
+for l in open('stories12'):
+ i,j,t=l.strip().split(' ',2);npc[int(i)]=[int(j) if j!='-' else -1,*t.split('|')]
+cut('function conversation(', 'function exitScene()', 'const locals='+json.dumps(npc,ensure_ascii=False)+'\n'+open('storycode').read()+open('veluna').read())
+r('function bust(n){',"""function bust(n){
+if(n>=10){let k=n-10;return '<div class="bust villager" style="background-image:url('+art[89]+');background-size:400% 400%;background-position:'+(k%4*100/3)+'% '+(Math.floor(k/4)*100/3)+'%"></div>'}""")
+r("let c=Math.floor(i/10),custom=locals[i]", "if(i===0&&end)return {guest:10,duo:[[10,'Zwölf Leute in Sicherheit. Und der dreizehnte Schatten?'],[0,'Er hat etwas verloren. Einen Zweig, der an meinem Ärmel zupft.'],[10,'Den kenne ich! Piri. Bring ihn zum Sumpfsteg und pass auf, wo du hintrittst.']]}\nlet c=Math.floor(i/10),custom=locals[i]")
+r("if(win&&i>=0&&i%10===9)return conversation","if(win&&i>=0&&(i===0||i%10===9))return conversation")
+r("i%10==9&&(dev||save.stars[i])","(i%10==9||i===0)&&(dev||save.stars[i])")
+cut("+'<p><b>Lehrling" if False else "+'</p><p><b>Lehrling", "+(i%10==9" if False else "+((i%10==9", """+'</p>'+transcript(i)+btn(meeting(i).guest<0?'Monolog abspielen':'Gespräch abspielen','conversation('+i+',false,true)','gold')""")
+r("AMEDINA   ◆   0.11","AMEDINA   ◆   0.12")
+r('function terrain(i,D){','function terrain(i,D){if(i===0)return harbor()')
+r('g=state;layer=null;if(typeof document.createElement', 'g=state;layer=null;if(g.i===0&&g.portVersion!==12){Object.assign(g,harbor());g.portVersion=12}if(g.i!==0&&typeof document.createElement')
+r("let state={hard:", "let state={portVersion:12,hard:")
+r("if(i===39)state.team","if(i===0)state.max=5;if(i===39)state.team")
+r("function audio(){","function audio(){if(typeof waves!=='undefined'){if(g?.i===0&&!g.end&&save.fx&&!dlg.open){waves.volume=.38;waves.loop=true;waves.play().catch(()=>{})}else waves.pause()}")
+r("if(document.hidden){music.pause();","if(document.hidden){music.pause();if(typeof waves!=='undefined')waves.pause();")
+r("function finish(win){","function finish(win){if(typeof waves!=='undefined')waves.pause();")
+r("if(g.active)s+='<div class=\"row\">'","""if(g.i===0){s=harborPanel()+s;if(g.w===2&&!g.active&&!g.favor)s+='<div class="tamo">'+bust(10)+'<small><b>Tamo</b>　Mein Netz bremst sie am Kai. Oder soll ich dir Mana bringen?</small></div><div class="row">'+btn('Fangnetz','favor(true)')+btn('+65 Mana','favor(false)')+'</div>';if(g.favor==='net')s+='<small>Fangnetz am Steg aktiv</small>'}
+if(g.active)s+='<div class="row">'""")
+r("!D&&!count(0))","!D&&!count(0)||g.i===0&&g.w===2&&!g.favor)")
+r('if(!g.D&&g.i%10==9&&g.w==g.max)boss()', 'if(g.i===0)g.amount=manifest[g.w-1].length;if(!g.D&&g.i%10==9&&g.w==g.max)boss()')
+r('if(!g.D)enemy()','if(g.i===0)harborSpawn();else if(!g.D)enemy()')
+r('m.hp-=d;m.flash','if(m.armor)d=Math.max(d*.4,d-m.armor);m.hp-=d;m.flash')
+r('m.d=Math.max(0,m.d+dt*m.speed*v);',"""if(g.i===0&&g.favor==='net'&&m.y>350&&m.y<395)v*=.36
+if(m.captain&&!m.split&&m.hp>0&&m.hp<m.max*.5){m.split=true;for(let j of [0,1])enemy(0,{fast:true,tank:false,hp:58,speed:52,d:Math.max(0,m.d-30*j)});say('Der Panzer bricht · Zwei Nachtflügel!')}
+m.d=Math.max(0,m.d+dt*m.speed*v);""")
+r('m.boss||m.twin?20:', 'm.boss||m.twin||m.captain?20:')
+r('if(layer)h.drawImage','if(g.i===0)skyport();if(layer)h.drawImage')
+r("if(!u){if(s)","if(u&&g.i===0&&!u.k){guardian(p);return}\nif(!u){if(s)")
+r("circle(x,y+6,z*3.5,'#0b0c1b88');","if(g.i===0){creature(m);if(m.id===g.focus)circle(x,y,21,'#ffe273',1.5);continue}\ncircle(x,y+6,z*3.5,'#0b0c1b88');")
+r("for(let q of g.shot){line(q,", "for(let q of g.shot){if(g.i===0&&q.arc){harborBolt(q);continue}line(q,")
+r('g.shot.push({x:p.x','g.shot.push({arc:true,x:p.x')
+r("if(g.i===0&&g.w===2" if False else "if(g.i===0){s=harborPanel()", "if(g.i===0){s=harborPanel()")
+r("story[i]+'<br><br>'","story[i]+'<br><br>'")
+r("if(m&&g.D)say(duelName(m)+' · '+Math.ceil(m.hp)+' LP');","if(m&&(g.D||g.i===0))say((g.D?duelName(m):m.captain?'Gezeitenpanzer':m.tank?'Panzerkrabbe':m.fast?'Nachtflügel':'Strandwicht')+' · '+Math.ceil(m.hp)+' LP');")
+r("if(g.w>=g.max)return finish","if(g.w>=g.max)return finish")
+r("function checkpoint()", "function checkpoint()")
+r("if(g.i===0&&g.portVersion!==12){Object.assign(g,harbor());g.portVersion=12}", "if(g.i===0&&g.portVersion!==12){start(0);return}")
+r("dlg.oncancel=e=>", "dlg.oncancel=e=>")
+r("if(g.active||g.end)return;if(g.D)", "if(g.active||g.end)return;if(g.i===0&&g.w===2&&!g.favor){say('Wähle Tamos Hilfe.');return}if(g.D)")
+r("g.w=g.max-1;g.active", "g.w=g.max-1;g.active")
+r("if(g.i===0)s","if(g.i===0)s")
+r("if(!g.D&&!","if(!g.D&&!") if False else None
+r("if(!g.active&&!g.D&&g.i%10===9","if(!g.active&&!g.D&&g.i%10===9")
+r("if(g.phase){let b=g.mon.find", "if(g.phase){let b=g.mon.find")
+r("Tamo. Ich halte die Schatten hier auf!", "Tamo. Ich halte die Schatten hier auf!")
+r("Welcher der drei Monde zeigt mir den Weg durch die Klippen?","Welcher der drei Monde zeigt mir den Weg durch die Klippen?") if False else None
+r("Tamos Münzbeutel.","Tamos Münzbeutel.")
+r('Die letzte Fähre legt ab. Unter dem Steg bewegt sich ein Schatten gegen die Strömung. Halte den Weg zum Hafen frei.', 'Unter dem Steg bewegt sich ein Schatten gegen die Strömung. Schütze das Dschungeltor, bis alle zwölf Fahrgäste sicher sind.')
+r('Wenn ich gewinne, sagst du mir dann den Namen auf dem Stein?', 'Wenn ich gewinne, sagst du mir dann den Namen auf dem Stein?')
+r('Die Kinder werfen dir einen grünen Zweig zu.','Die Kinder werfen dir einen grünen Zweig zu.') if False else None
+open('game.js','w').write(s)
+r("function journal(c=", """function encounters(id=0){
+let seen=places.map((_,j)=>j).filter(j=>dev||save.seen?.[j]||j<save.open)
+let ids=[...new Set(seen.map(j=>meeting(j).guest))]
+let list=seen.filter(j=>meeting(j).guest===id).map(j=>btn(label(j),'journal('+Math.floor(j/10)+','+j+')','wide')).join('')
+page(1,'<section class="book"><div class="pane">'+btn('‹ Reisetagebuch','journal()')+'<h1>Begegnungen</h1><div class="faces">'+ids.map(n=>btn(bust(n<0?0:n)+'<span>'+(n<0?'Gedanken':cast[n].split(' · ')[0])+'</span>','encounters('+n+')',id===n?'on':'')).join('')+'</div></div><article class="pane">'+(id?'<div class="entry">'+bust(id<0?0:id)+'</div><h2>'+(id<0?'Meine Gedanken':cast[id])+'</h2>'+list:'<h2>Weggefährten</h2><p>'+(seen.length?'Wähle ein Porträt. Hier findest du die Orte, an denen sich eure Wege gekreuzt haben.':'Nach deinem ersten Gespräch in Veluna erscheint hier ein Porträt.')+'</p>')+'</article></section>')}
+function journal(c=""")
+r("btn('Die bisherige Geschichte','journal('+c+')','wide')","btn('Die bisherige Geschichte','journal('+c+')','wide')+btn('Begegnungen & Gedanken','encounters()','wide')")
+r("let h=ctx;h.clearRect", "let h=ctx;h.clearRect")
+r("if(g.i===0)skyport();", "if(g.i===0)skyport();")
+r('function podium(p,sel){','''function podium(p,sel){
+if(g.i===0){
+let h=ctx;h.save();h.translate(p.x,p.y+2);h.scale(1,.7);oval(5,9,24,17,'#0e111cb0')
+for(let j=0;j<12;j++){let a=Math.PI*j/6,b=a+.51;let x=Math.cos(a)*20,y=Math.sin(a)*20,X=Math.cos(b)*20,Y=Math.sin(b)*20
+poly([x,y,X,Y,X,Y+8,x,y+8],j<3?'#3a3431':'#766452','#332728')}
+let rim=h.createLinearGradient(-10,-19,8,19);rim.addColorStop(0,'#ffeabd');rim.addColorStop(.51,'#a19276');rim.addColorStop(1,'#e4be82')
+circle(0,0,20,rim);circle(0,0,16,'#374148');circle(0,0,13,p.u?'#1f697a':'#202f2d')
+for(let j=0;j<8;j++){h.rotate(Math.PI/4);rect(-.5,15,1,6,'#392b26')}
+if(p===sel)circle(0,0,23,'#fff0a0',2)
+h.restore()
+if(!p.u){rect(p.x-5,p.y+1,10,2,'#ffecb9');rect(p.x-1,p.y-3,2,10,'#ffecb9');return}
+if(!p.u.k){guardian(p);return}
+}''')
+r("Ein Brief aus Valdoria warnt vor der siebten Stimme.","Der Brief aus Valdoria fordert die Sechs auf, der siebten Stimme zuzuhören.")
+r("g.team[0].mana+=65", "g.team[0].mana+=65")
+r("if(g.i===0){s=harborPanel()+s", "if(g.i===0){s=harborPanel()+(g.w===2&&!g.favor&&!p?'':s)")
+r("if(!g.active&&g.D?1:0)", "if(!g.active&&g.D?1:0)") if False else None
+r("g.w+(!g.active&&g.D?1:0)","g.w+(!g.active?1:0)")
+r("logbook", "logbook")
+open('game.js','w').write(s)
+r("background-image:url('+art[89]+');background-size:400%", "background-size:400%")
+r("home();requestAnimationFrame(frame)", """if(document.head){let css=document.createElement('style');css.textContent='.villager{background-image:url('+art[89]+')}';document.head.appendChild(css)}
+home();requestAnimationFrame(frame)""")
+open('game.js','w').write(s)

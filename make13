@@ -1,0 +1,90 @@
+import json
+s=open('v12').read()
+def r(a,b):
+ global s
+ assert a in s,a
+ s=s.replace(a,b)
+routes={}
+for a in open('ixpaths'):
+ i,b=a.split(':')
+ routes[i]=[list(map(float,x.split())) for x in b.split('|')]
+extra='const ixRoutes='+json.dumps(routes)+'\n' +open('ixaluna').read()+open('ixdraw').read()+open('ixstory').read()
+r('const locals=',extra+'\nconst locals=')
+r('if(i===0&&end)return',"""if(i>0&&i<9&&end){let [guest,a,b,c]=afterIx[i];return {guest,duo:guest<0?[[0,a],[0,b]]:[[guest,a],[0,b],[guest,c]]}}
+if(i===0&&end)return""")
+r('i%10==9||i===0','i%10==9||i<9')
+r('i===0||i%10===9','i<9||i%10===9')
+r('0.12</small>','0.13</small>')
+r('if(i===0)return harbor()',"""if(i===0)return harbor()
+if(ixRoutes[i]){
+ let [raw,spots,b]=ixRoutes[i],pads=[]
+ for(let j=0;j<spots.length;j+=2)pads.push({x:spots[j],y:spots[j+1],s:0})
+ let paths=[shape(raw.map(x=>x/2),!D)]
+ if(D){paths.push(shape((b||raw.map((v,k)=>k%2?v:400-v)).map(x=>x/2),false));pads.push(...pads.map(p=>({...p,x:400-p.x,s:1})))}
+ return {paths,pads}}""")
+r('if(i===0)state.max=5;', 'state.ixVersion=13;if(i>=0&&i<=9&&!D)state.max=i===0?5:sets[i].length;')
+r('if(g.i!==0&&typeof document.createElement', 'if(!g.c&&g.ixVersion!==13){start(g.i,g.D,g.f,g.foe);return}if(g.c&&typeof document.createElement')
+r("if(g.i===0){\nlet h=ctx;h.save();h.translate(p.x", "if(!g.c&&!p.s&&(!p.u||!p.u.k)){\nlet h=ctx;h.save();h.translate(p.x")
+r("if(!p.u.k){guardian(p);return}","if(!p.u.k){guardian(p);if(p.lock>g.t)textAt('×',p.x,p.y-4,'#ff9348',28);return}")
+r("if(g.i===0)skyport();","if(g.i===0)skyport();else if(!g.c)ixWeather();")
+r("if(g.i===0){creature(m);","if(forest()){ixCreature(m);continue}if(g.i===0){creature(m);")
+r('if(g.i===0&&q.arc)','if(!g.c&&q.arc&&!g.D)')
+r('if(g.D){unitFace(m,x,y);',"""if(g.D){if(g.c===0&&!m.s)ixCourt(m);else if(!g.c&&!g.f){guardian({x,y:y+9,u:{l:1,t:m.tank?2:m.fast?0:1}})}else unitFace(m,x,y);""")
+r("if(g.i===0)g.amount=manifest[g.w-1].length;","""if(g.i===0)g.amount=manifest[g.w-1].length;
+if(forest()){g.amount=sets[g.i][g.w-1].length;g.skillReady=g.skillEnd=0}
+ixDuel();""")
+r('if(g.i===0)harborSpawn();else if(!g.D)enemy()', 'if(g.i===0)harborSpawn();else if(forest())ixSpawn();else if(!g.D)enemy()')
+r('g.next+=g.D?.82:.94','g.next+=g.D?.82:forest()?[0,.81,.9,.61,.8,.69,.79,.72,0,.8][g.i]:.94')
+r('if(g.i===0&&g.favor', 'if(forest())v*=ixMove(m,dt);if(g.i===0&&g.favor')
+r('if(m.armor)d=',"if(m.kind==='v'&&mist(m))d*=.25;if(m.armor)d=")
+r("if(m.fake)enemy", """if(m.kind==='b'&&!(g.i===6&&g.skillEnd>g.t))for(let j of [15,34])ixSpawn('l',Math.max(0,m.d-j))
+if(m.fake)enemy""")
+r("let p=g.pads.find(p=>p.lock>g.t);if(p)p.lock=0", "let p=g.pads[m.slot];if(p){p.lock=0;delete p.rootId}")
+r('function boss(){g.phase','function boss(){if(g.i===9)return ixBoss();g.phase')
+r('if(c==0)enemy(0,{hp:60,speed:56})',"""if(c==0){ixSpawn('s');if(phase>1){let p=units.find(p=>!p.rootId&&p.lock<=g.t);if(p&&!(g.skillEnd>g.t))p.lock=g.t+3}if(phase===3)ixSpawn('f')}""")
+r("if(!g.c&&!m.boss)v*=1.24", "if(!g.c&&!m.boss)v*=1.24;if(!g.c&&g.phase===3&&m.boss)v*=1.45")
+r('if(m&&(g.D||g.i===0))',"""if(m&&forest())say((m.boss?bosses[0]:m.obj?'Schattenwurzel':m.elite?elite[g.i]:ixNames[m.kind]||'Rankenwicht')+' · '+Math.ceil(m.hp)+' LP');if(m&&(g.D||g.i===0))""")
+r("if(g.i===0){s=harborPanel()", """if(forest())s=ixPanel()+(ixPending()&&!p?'':s)
+if(g.i===0){s=harborPanel()""")
+r("if(g.active||g.end)return;if(g.i===0", "if(g.active||g.end)return;if(ixPending()){say('Wähle deine Hilfe.');return}if(g.i===0")
+r('!D&&!count(0)||g.i===0', '!D&&!count(0)||ixPending()||g.i===0')
+r("if(g.active)s+='<div class=\"row\">'","""if(g.D&&!g.c&&!g.active)s+='<small>Runden 3, 6 und 9 · Ein Champion führt jeden Trupp an. In Runde 5 und 9 bietet ihr um den Grauen.</small>'
+if(g.active)s+='<div class="row">'""")
+r("story[i]+'<br><br>'+", "story[i]+'<br><br>'+(trials[i]?trials[i][1]+'<br><br>':'')+")
+r("if(save.sound)music.play().catch(()=>{});else music.pause()", """if(typeof jungle!=='undefined'){let active=g&&!g.end&&!g.c&&g.i!==0?(g.phase||g.D?battle:jungle):music;for(let p of [music,jungle,battle]){p.loop=true;p.volume=p===battle?.24:.28;if(save.sound&&p===active){if(p.paused)p.play().catch(()=>{})}else if(!p.paused)p.pause()}}""")
+r('if(document.hidden){music.pause();','if(document.hidden){music.pause();if(typeof jungle!=="undefined"){jungle.pause();battle.pause()}')
+r('if(typeof waves!==\'undefined\')waves.pause();if(g.end)',"if(typeof waves!=='undefined')waves.pause();if(typeof jungle!=='undefined'){battle.pause();jungle.pause()}if(g.end)")
+r("for(let p of g.pads)p.lock=0;wave()", "for(let p of g.pads){p.lock=0;delete p.rootId}wave()")
+r('if(m.captain)shard','if(m.captain||m.elite)shard')
+r('s=m.captain?1.65:', 's=m.captain||m.elite?1.65:')
+r("else g.cd=17", "else g.cd=g.i===7&&g.gift===2?9:17")
+open('game.js','w').write(s)
+s=open('ixbadges').read()+'\n'+s
+s=s.replace("const feats=split(","const feats=(").replace("Siegel auslöst.')","Siegel auslöst.').split('|')")
+r('stars:{...save.stars},seen:', 'stars:{...save.stars},leaves:{...save.leaves},seen:')
+r("s+=btn(label(i)+' '", "s+=btn((c===0&&save.leaves?.[i]?'◆ ':'')+label(i)+' '")
+r("""+realms[c]+'</h1><div class="list">'+s""","""+realms[c]+'</h1>'+(c===0?btn('Yaras Feldbuch · '+Object.keys(save.leaves||{}).length+'/10','ixGuide()','wide forestBtn'):'')+'<div class="list">'+s""")
+r("+(save.run?'<br><small>Ein Start", "+(i<10?'<div class=\"rule\">◇ Bonusziel · '+feats[i]+'</div>':'')+(save.run?'<br><small>Ein Start")
+r("if(win&&i>=0){save.stars", "if(win&&i>=0){if(feat()){save.leaves??={};save.leaves[i]=true}save.stars")
+r("if(win&&i==69)return", "if(win&&feat())txt+='<div class=\"rule\">◆ Smaragdblatt · '+feats[i]+'</div>';if(win&&i==69)return")
+r('if(n)g.charge=0;else g.cd', 'if(n){g.charge=0;g.novaUsed=true}else g.cd')
+r('if(g.curse&&g.curse<=g.t){g.curse=0;', 'if(g.curse&&g.curse<=g.t){g.cursed=true;g.curse=0;')
+r('let i=g.i,boost=g.gift===1;', """let i=g.i,boost=g.gift===1;g.casts=(g.casts||0)+1
+if(i===3)g.stunCount=Math.max(g.stunCount||0,g.mon.length)
+if(i===4)g.pushed=Math.max(g.pushed||0,g.mon.filter(m=>m.d>0).length)
+if(i===5&&g.pads.some(p=>p.u&&p.lock>g.t))g.rescued=true;""")
+r('if(i===7&&m.kind===\'t\')m.seedless=true', "if(i===7&&m.kind==='t'&&!m.seedless&&!m.used){g.burns=(g.burns||0)+1;m.seedless=true}")
+r("if(kind==='t'&&!m.used&&q>.56){m.used=true;", "if(kind==='t'&&!m.used&&q>.56){m.used=true;if(i===7&&on&&!m.seedless)g.burns=(g.burns||0)+1;")
+r("if(m.kind==='b'&&!(g.i===6", """if(m.kind==='a'&&!m.armor)g.broken=(g.broken||0)+1
+if(m.kind==='b'&&g.i===6&&g.skillEnd>g.t)g.prevented=(g.prevented||0)+1
+if(m.kind==='b'&&!(g.i===6""")
+r("if(!p.u){rect(p.x-5", "if(p.lock>g.t&&!p.u){textAt('×',p.x,p.y,'#ff8480',24);return}if(!p.u){rect(p.x-5")
+r("k=t==='e'?' avafgat'[i]:t,base", "base")
+open('game.js','w').write(s)
+r('h.restore();circle(x+14,y+8,7,', 'h.restore();if(p.walking)return;circle(x+14,y+8,7,')
+r('guardian({x,y:y+9,u:', 'guardian({x,y:y+9,walking:true,u:')
+r("if(!g.c&&!p.s&&(!p.u||!p.u.k))", "if(!g.c&&(p.s||!p.u||!p.u.k))")
+r("if(!p.u){rect(p.x-5", "if(p.s){if(!p.u){seal(p.x,p.y+2,5,'#ffb273');return}ixCourt({x:p.x,y:p.y-9,id:p.y,fast:p.u.t===0,tank:p.u.t===2});circle(p.x+14,p.y+7,7,'#421e25');textAt(p.u.l,p.x+14,p.y+7,'#ffe7ce',11);return}if(!p.u){rect(p.x-5")
+r("if(m.ward>g.t)circle(x,y,18,", "if(m.champion&&m.s)circle(x,y,18,'#ffda79',2);if(m.ward>g.t)circle(x,y,18,")
+r("if(g.D){let x=200,y=250,col=colors[g.foe%7]", "if(g.D){let x=200,y=g.c===0?239:250,col=colors[g.foe%7]")
+open("game.js","w").write(s)

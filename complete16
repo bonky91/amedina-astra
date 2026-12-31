@@ -1,0 +1,14 @@
+s=open('Amedina-Kapitel-7.html').read().split('<script>')[-1].split('</script>')[0]
+assert s.endswith(open('game.js').read())
+open('full16','w').write(open('actual15').read()+s+open('actualend').read().replace('plateArt,...atlas','plateArt,...artUnits,...atlas').replace('if(end&&i>=20&&i%10!==9)continue;',''))
+t=open('simcampaign').read().replace('i=10*(buildNo-1);i<10*buildNo','i=20;i<70').replace('i===39?0:1','i===39||i===66?0:1')
+a=open('ixtest').read()
+b=open('goals15').read().replace('const assert=require(\'node:assert\')','')
+open('runall16','w').write(open('sim').read()+open('game.js').read()+a+'\n'+b+'\n'+t+"""
+assert.equal(save.open,69);assert.equal(Object.keys(save.stars).length,70)
+assert.equal(Object.keys(save.medals).length,50)
+ending(1);while(scene)speak(1)
+let passport=JSON.stringify({...save,game:'Amedina'})
+save={open:0,stars:{},sound:false,fx:false};stub.value=passport;readPass();assert.equal(save.open,69);assert.equal(Object.keys(save.stars).length,70);assert.equal(save.ending,1)
+console.log('all 70, medals and passport passed')
+""")

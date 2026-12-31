@@ -1,0 +1,41 @@
+scenes16[53]=[31,'Siehst du das Mädchen mit dem Apfel? Noch drei Schritte, dann hebt sich die Brücke.','Du weißt, was gleich geschieht?','Ich habe die Brücke gebaut. In jeder Wiederholung fehlt ihr dieselbe Sekunde. Leih mir die Uhr.']
+Object.assign(replies16,{
+50:[31,'Der Mann zählt richtig. Dreizehn. Ich habe das Schlagwerk selbst eingebaut.','Was passiert mit der zusätzlichen Stunde?','Der Goldene nimmt sie mit in den Turm. In der Taverne wartet jemand auf dich.'],
+51:[21,'Der Schlüssel passt zum Hintertor der Werft. Das Luftschiff ist vollgetankt.','Und der Mann am Nebentisch?','Dem habe ich noch einen Krug bestellt. Bis er merkt, dass er leer ist, sind wir weg.'],
+52:[21,'Das Glasdach ist hin. Dafür kann ich jetzt aus der Halle starten.','Flieg zur Brücke. Da sind noch Leute.','Ich sammle sie ein. Du kümmerst dich um das Uhrwerk.'],
+53:[31,'Sie ist drüben. Sie hat sich sogar umgedreht und gewinkt.','Jetzt steht deine Uhr still.','Ein guter Preis für eine Sekunde. Zeig das Gehäuse im Archiv vor.'],
+54:[23,'Im Deckel steht dieselbe Nummer wie auf dem Befehl. Die Uhr war ein Schlüssel.','Wozu?','Zur Tribüne. Von dort aus kannst du hinter die Banner schauen.'],
+55:[23,'Das siebte Banner wurde nie verbrannt. Ila hat es in den Garten gebracht.','Wie versteckt man ein Banner vor einer ganzen Stadt?','Man näht sieben kleine Schürzen daraus.'],
+56:[24,'Hier ist die letzte Schürze. Schau, was hinten auf den Saum gestickt ist.','„Ich halte euch den Weg frei.“','Das sagte er zu jedem Kind, das sich im Garten verlief. Und wir haben ihm den Rückweg genommen.'],
+57:[6,'Ich habe jede Stunde einzeln geprüft. Immer wieder stimmte ich dafür, das Tor zu schließen.','Und wenn du dich der Stimme enthältst?','Dann stimmen die anderen fünf dafür. Ich hätte aufstehen müssen.'],
+58:[6,'Jetzt hast du mich besiegt. Aber mein Schatten hat jeden deiner Angriffe gesehen.','Dann kennt er meine stärkste Beschwörung.','Du hast zwei Sekunden, bis sie gegen dich antritt. Zerschlage die drei Uhrwerke.']})
+region(5,[
+['Dreizehnter Schlag',0,'Halte die Gassen für zwei Sekunden an.'],
+['Zeche',3,'Jeder Schatten bezahlt vier Mana, höchstens sechs pro Ruf.'],
+['Startsignal',4,'Die Mannschaft legt nach und beschleunigt das Feuer.'],
+['Geliehene Sekunde',0,'Stoppe die Zeit zwischen dem dritten und sechsten Schlag. Das rettet den Übergang und gibt 25 Mana.'],
+['Leselampe',2,'Mache die Schatten auf beiden Wegen verwundbar.'],
+['Parade wenden',1,'Schicke die drei Kolonnen zurück.'],
+['Rückschnitt',2,'Entferne Schilde und markiere Ziele.'],
+['Glockenspiel',4,'Beschleunige alle Verteidiger an der Schleife.'],
+['Sanduhr',5,'Schütze deinen Trupp kurz vor dem Zeitstopp.'],
+['Zeitspalt',6,'Zerstöre die drei Uhren und trenne die beiden Hälften.']])
+function clock16(){
+ if(g.i===53&&g.w&&g.clock>=3&&g.clock<6)textAt('Jetzt anhalten!',200,42,'#fffada',17)
+ if(g.i!==59||!g.phase)return
+ for(let m of g.mon)if(m.obj){
+ let {x,y}=m;circle(x,y,16,'#302226');circle(x,y,14,'#ffd57b',2)
+ for(let j=0;j<12;j++){let a=j*.524;circle(x+11*Math.cos(a),y+11*Math.sin(a),1,'#ffe7ac')}
+ let a=g.clock*Math.PI/15;line(m,{x:x+10*Math.sin(a),y:y-10*Math.cos(a)},'#ffbd55',2)
+ line(m,{x:x-6,y:y-3},'#fff8d2',2);rect(x-14,y-20,28*m.hp/m.max,3,'#fcaf38')}
+ if(g.copyAt>g.t){let p=g.pads[g.copyFrom];if(p){circle(p.x,p.y,25+Math.sin(g.t*7)*2,'#ffb937',2);textAt('Kopie',p.x,p.y+29,'#ffeebc',12)}}}
+function echoAttack(m){
+ if(!m.echo||m.copied||m.d<g.paths[m.lane].len*.66)return
+ m.copied=true
+ let p=g.pads.filter(q=>q.u).sort((a,b)=>dist(a,m)-dist(b,m))[0]
+ if(!p||g.guard>g.t)return
+ if(m.k===0||m.k===3)p.lock=g.t+1.6
+ if(m.k===1||m.k===5)m.hp=Math.min(m.max,m.hp+m.max*.32)
+ if(m.k===2||m.k===4)for(let q of g.pads)if(dist(p,q)<105)q.lock=g.t+1.1
+ if(m.k===6)m.ward=g.t+3
+ g.shot.push({x:m.x,y:m.y,b:p.x,e:p.y,col:colors[m.k],life:.34})}

@@ -1,0 +1,9 @@
+;(async()=>{save.fx=false;await Promise.all([lords,plateArt,...atlas,...artUnits].map(p=>p.decode()))
+start(21);g.team[0].mana=1400
+for(let [p,k,t] of [[1,0,1],[2,1,2],[3,2,2],[5,0,3],[6,1,1],[8,0,2]])buy(g.pads[p],k,t)
+g.w=3;wave()
+for(let j=0;j<119;j++)step(.05)
+draw()
+let bg=new Image();bg.src=art[30];await bg.decode();ctx.globalCompositeOperation="destination-over";ctx.drawImage(bg,0,0,400,500)
+fs.writeFileSync("Meereshöhlen.jpg",ctx.canvas.toBuffer("image/jpeg",95))
+})()

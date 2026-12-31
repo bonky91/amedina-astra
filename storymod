@@ -1,0 +1,50 @@
+let dev=false,regular=null,scene=null
+const mentors=split('Der Smaragdene|Der Topasene|Der Azurene|Der Amethystene|Der Silberne|Der Goldene|Der Graue')
+const chronicle=split('Als das Herz von Amedina zerbrach, entstanden sechs Farbkräfte. Jetzt zieht ein Riss durch den Kristall. In Veluna erreichen die ersten Schatten das Festland.|Der Baumhüter ist frei. In seinen Wurzeln findest du Sand, obwohl zwischen Ixaluna und der Wüste ein Gebirge liegt. Der Smaragdene schenkt dir die Kraft der Natur.|Die Sphinx spuckt ein blaues Stück Glas aus. Der Topasene gibt dir sein Siegel und gesteht, dass die Sechs den Namen eines Gefährten aus den Steinen tilgten.|Im Strudel liegt ein Stück grauer Rüstung. Der Brief aus Valdoria nennt sieben Hüter. Wer den Schild trug, weiß vielleicht der Amethystene in Frostgard.|Als der Donner verstummt, öffnet sich über dem Eis ein Weg in die Wolken. Der Amethystene erkennt den Schild seines einstigen Retters.|Der Leviathan trägt dich nach Valdoria. In deiner Tasche tickt die Uhr mit der Stimme eines Gefangenen. Du willst den Goldenen zur Rede stellen.|Der Goldene hat die Stunde des Pakts immer wieder durchlebt. Die Sechs haben den Grauen hinter dem Tor eingeschlossen. Nun droht seine Kraft zu versiegen. Ein Luftschiff der Werft bringt dich zum Pass.|Der Ritter streift seine Rüstung ab. Die Schatten weichen zurück und das Herz von Amedina schlägt wieder.')
+const aftermath=[
+['Der Baumhüter lässt die Brücke los!','Sieh genau hin. Er lässt neue Wurzeln wachsen. Nimm diesen Zweig mit nach Qamis.'],
+['Du hast mir eine Antwort versprochen.','Wir löschten seinen Namen, weil wir uns vor dem fürchteten, was wir ihm angetan hatten. Such den Brief am Azurmeer.'],
+['Der Schild treibt oben. Warum sinkt er nicht?','Er gehört dem Ritter. Bring ihn nach Frostgard. Dort hat er einst einen Blitz aufgefangen.'],
+['Siehst du das silberne Seil zwischen den Wolken?','Sie haben unser Zeichen gesehen. Geh. Diesmal komme ich ohne den Schild zurecht.'],
+['Der Leviathan lässt mich aufsteigen. Fliegst du mit?','Ich bleibe bei den Inseln. Richte dem Goldenen aus, dass seine Stunde vorbei ist.'],
+['Die Uhr steht still. Was jetzt?','Jetzt muss ich mit meiner Entscheidung leben. Du hast alle sechs Siegel. Die Pilotin wartet schon.'],
+['Er hat das Schwert weggelegt. Was wünscht du dir?','Dass diesmal jemand fragt. Du kannst die Splitter vereinen oder mich von der Wache entbinden.']]
+const ends=split('Zwischen den sechs Farben bleibt eine feine graue Linie. Zum ersten Mal schlägt das Herz, ohne zu brechen.|Der Ritter legt sein Schwert nieder. Hinter dem offenen Tor wächst der erste grüne Zweig.')
+function bust(n){
+const [id,x,y,w]=[[85,562,205,340],[87,119,377,215],[88,128,550,223],[87,583,389,215],[87,349,362,211],[88,595,529,206],[88,347,551,216],[86,318,390,330],[86,494,300,234]][n]
+return '<div class="bust" style="--art:url('+art[id]+');--w:'+([800,750,700,700][id-85]/w*100)+'%;--x:'+(-x/w*100+50)+'%;--y:'+(-y/w*100+47)+'%"></div>'}
+function conversation(i,end=false,replay=false){
+ let c=Math.floor(i/10),pair=end?aftermath[c]:lines[i],duo=[[0,pair[0]],[1+c,pair[1]]]
+ if(!end&&i==0)duo.unshift([1,'Als das Herz von Amedina zerbrach, entstanden die sechs Farbkräfte. Nun dringen Schatten durch einen neuen Riss. Folge meiner Stimme zum Hafen.'])
+ if(end)duo.push([9,chronicle[c+1]])
+ scene={i,end,replay,duo,n:0}
+ dlg.className='scene';dlg.innerHTML='<div class="stage" style="background-image:linear-gradient(#07162133,#06142044 45%,#071621ed),url('+art[9+i]+')"><div class="location"><small>'+realms[c]+'</small><h2>'+label(i)+'</h2></div><div class="actors"><div class="actor">'+bust(0)+'</div><div class="actor">'+bust(1+c)+'</div></div><div id="speech"></div></div>';dlg.showModal();speak(0)}
+function speak(d){
+ let s=scene;s.n+=d
+ if(s.n>=s.duo.length)return exitScene()
+ let [who,t]=s.duo[s.n],c=Math.floor(s.i/10),last=s.n==s.duo.length-1
+ $('.actors').className='actors '+(who==9?'both':who?'right':'left')
+ $('#speech').innerHTML='<div class="speech '+(who===9?'narrator':who?'rhs':'')+'"><div class="tag">'+(who==9?'Chronik':who?mentors[c]:'Lehrling')+'　'+(s.n+1)+' / '+s.duo.length+'</div>'+t+'</div><div class="row">'+btn('Zurück','speak(-1)','',!s.n)+btn('Überspringen','exitScene()')+btn(last?s.replay?'Tagebuch':s.end?'Abschluss':'Zum Level':'Weiter ▸','speak(1)','gold')+'</div>'}
+function exitScene(){let {i,end,replay}=scene;scene=null;dlg.close();dlg.className=''
+if(replay)return journal(Math.floor(i/10),i)
+if(end)return results(true)
+mission(i)}
+function brief(i){if(i>save.open)return;save.seen??={};save.seen[i]=true;persist();conversation(i)}
+function journal(c=Math.floor(save.open/10),i=-1){
+let total=0;while(save.stars[10*total+9]&&total<7)total++
+let hist=chronicle.slice(0,total+1).map((t,j)=>'<h3>'+(j?realms[j-1]:'Das Herz von Amedina')+'</h3><p>'+t+'</p>').join('')
+let entries=places.map((n,j)=>Math.floor(j/10)==c?btn((j%10+1)+'　'+(dev||save.seen?.[j]||j<=save.open?n:'Unentdeckt'),'journal('+c+','+j+')',j==i?'gold':'',!(dev||save.seen?.[j]||j<=save.open)):'').join('')
+let body=i<0?hist+(save.ending?'<h3>Dein Pakt</h3>'+ends[save.ending-1]:''):'<div class="scenic" style="background-image:url('+art[9+i]+')"></div><h2>'+label(i)+'</h2><p>'+story[i]+'</p><p><b>Lehrling</b>　'+lines[i][0]+'</p><p><b>'+mentors[c]+'</b>　'+lines[i][1]+'</p>'+btn('Gespräch abspielen','conversation('+i+',false,true)','gold')+(i%10==9&&(dev||save.stars[i])?btn('Nachspiel','conversation('+i+',true,true)'):'')
+page(c+2,'<section class="book"><div class="pane">'+btn('‹ Hauptmenü','home()')+'<h1>Reisetagebuch</h1>'+btn('Die bisherige Geschichte','journal('+c+')','wide')+'<div class="chips">'+realms.map((n,j)=>btn(j*10>save.open?'◇':n,'journal('+j+','+j*10+')',j==c?'on':'',j*10>save.open)).join('')+'</div><div class="list">'+entries+'</div></div><article class="pane">'+body+'</article></section>')}
+function enterDev(c=0){
+ if(!dev){regular=save;save={...save,stars:{...save.stars},seen:{...save.seen},run:null,open:69};dev=true}
+ page(c+2,'<div class="pane" style="max-width:760px;margin:auto"><div class="tag">DEV · Testmodus</div><h1>Alle Level testen</h1><p>Deine Kampagne bleibt unverändert. Im Kampf öffnet DEV die Cheats. Die letzten beiden Level jedes Kapitels sind Duell und Boss.</p><div class="chips">'+realms.map((r,j)=>btn(r,'enterDev('+j+')',j==c?'on':'')).join('')+'</div><div class="list">'+places.map((p,j)=>Math.floor(j/10)==c?btn(label(j)+(j%10==9?' · Boss':j%10==8?' · Duell':''),'brief('+j+')',j%10>=8?'gold':''):'').join('')+'</div><div class="row">'+btn('Tagebuch','journal('+c+')')+btn('Freies Duell','duel()')+btn('Testmodus verlassen','leaveDev()')+'</div></div>')}
+function leaveDev(){save=regular;regular=null;dev=false;home()}
+function cheats(){if(!dev||!g||g.end)return
+ popup('DEV · '+(g.i<0?'Arena':label(g.i)),'Nur in dieser Testpartie aktiv. Ein Sprung startet den letzten Abschnitt mit der aktuellen Aufstellung.','<div class="list">'+btn('+1.000 Mana','cheat(0)')+btn('Leben schützen · '+(g.god?'an':'aus'),'cheat(1)')+btn('Zauber aufladen','cheat(2)')+btn(g.D?'Runde 10':g.i%10==9?'Boss starten':'Letzte Welle','cheat(3)')+btn('Sieg testen','cheat(4)')+btn('Level wechseln','enterDev('+g.c+')')+btn('Weiter','dlg.close()','gold')+'</div>')}
+function cheat(n){if(!dev)return;dlg.close()
+if(n==0)g.team[0].mana+=1000
+if(n==1)g.god=!g.god
+if(n==2){g.charge=100;g.cd=0}
+if(n==3){g.w=g.max-1;g.active=false;g.phase=0;g.mon=[];g.shot=[];g.reset=false;g.silence=0;g.team[0].mana+=1000;for(let p of g.pads)p.lock=0;wave()}
+if(n==4)return finish(true);ui()}

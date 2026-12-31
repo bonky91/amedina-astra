@@ -1,0 +1,18 @@
+const assert=require('node:assert')
+assert.equal(Object.keys(locals).length,50)
+let countMap={},all=new Set()
+for(let i=0;i<70;i++){
+let {guest,duo}=meeting(i);countMap[guest]=(countMap[guest]||0)+1;all.add(guest);for(let [n,t] of duo)assert(cast[n]&&t.length>3)
+assert(!transcript(i).includes('undefined'));if(guest<0)assert(duo.every(d=>!d[0]))
+}
+console.log(countMap)
+save.fx=false
+for(let net of [true,false]){
+start(0)
+for(let n=0;n<5;n++){
+if(n===2){favor(net);let hand=JSON.parse(localStorage.amedina3);mount(hand.run);assert.equal(g.favor,net?'net':'mana')}
+for(let i of [1,4,0,2,6,3,7,5]){let p=g.pads[i];buy(p,0,[0,1,1,0,2,0,1,2][i])}
+wave();for(let j=0;j<1100&&g.active&&!g.end;j++){if(g.charge===100&&g.w===5&&g.spawn===g.amount)spell(true);step(.033)}
+console.log(g.w,net,g.team[0].hp,g.team[0].kills)}
+assert(g.end&&g.team[0].hp>0);assert(scene.end);while(scene)speak(1)
+}

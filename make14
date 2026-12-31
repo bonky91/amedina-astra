@@ -1,0 +1,1 @@
+import shutil;shutil.copyfile("v14","game.js")

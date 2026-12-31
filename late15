@@ -1,0 +1,84 @@
+Object.assign(forks,{
+21:'28 45 38 94 82 148/99 32 121 98 82 148/170 47 166 122 82 148|116 176 116 218',
+27:'102 224 87 197|88 174;46 157 27 113 69 91/114 140 86 110 112 83/155 157 171 105 145 79;104 63|100 43',
+35:'52 29 71 67 46 107 109 137/151 29 132 78 165 101 109 137|123 164 61 188 85 221',
+49:'99 220 121 187|108 162;45 161 33 104 66 72/162 150 170 92 126 80;98 65|98 36'})
+Object.assign(routes,{22:[41,52,84,66,136,68,155,102,126,133,66,138,46,168,97,195,102,222],37:[100,44,106,65,41,95,71,122,157,126,146,160,52,182,97,226],52:[98,43,142,78,130,114,49,133,35,162,100,185,96,226],69:[99,46,95,74,50,87,39,112,86,125,155,114,168,151,131,171,56,169,66,203,104,224]})
+function graded(i,D,paths){
+ let c=Math.floor(i/10),n=D?8:i===39?6:forks[i]?Math.min(10,7+paths.length):i%10===9?9:[7,8,7,8,7,8,8,9][i%10]
+ if(D){
+ let a=[[46,33,66,77,32,118,60,172,46,221],[63,34,41,88,68,133,38,172,63,224],[46,38,59,82,35,123,59,159,46,219],[54,34,32,83,60,128,34,175,54,220],[48,36,65,70,37,106,59,156,40,221]][c-2]
+ paths=[shape(a,false),shape(a.map((x,j)=>j%2?x:200-x),false)]}
+ else if(i!==39){
+ let mx=Math.min(...paths.flatMap(p=>p.points.map(q=>q.y))),my=Math.max(...paths.flatMap(p=>p.points.map(q=>q.y)))
+ let top=[21,27,35,37,49,52,69].includes(i)?mx:Math.max(mx,78)
+ let bot=Math.min(450,my)
+ paths=paths.map(p=>{
+ let next=path(p.points.map(q=>({x:200+(q.x-200)*.91,y:top+(q.y-mx)*(bot-top)/(my-mx)})))
+ if(p.legs){function remap(d){let j=p.points.findIndex(q=>q.d>=d-.001);return next.points[j<0?next.points.length-1:j].d}
+ next.legs=p.legs.map(l=>({...l,from:remap(l.from),to:remap(l.to)}))}
+ return next})
+ }
+ let sites=[],pool=[],steps=paths.slice(0,D?1:paths.length).flatMap(p=>Array.from({length:42},(_,k)=>({...pos(p,p.len*(k+.5)/42),count:0})))
+ for(let x=D?34:42;x<=(D?166:360);x+=8)for(let y=D?68:98;y<=(D?430:439);y+=8){
+ let p={x,y,s:0},q=nearestPoint(p,paths),d=dist(q,p)
+ if(d<(D?40:46)||d>86||D&&dist(p,{x:200,y:250})<52)continue
+ if(paths.some(a=>dist(a.points[0],p)<51||dist(a.points.at(-1),p)<51))continue
+ if(forks[i]&&paths.some(a=>a.legs.some(l=>l.ch>=0&&dist(pos(a,(l.from+l.to)/2),p)<50)))continue
+ pool.push({p,hits:steps.filter(v=>dist(v,p)<104),d})}
+ for(let k=0;k<n;k++){
+ let best=-1e9,pick
+ for(let v of pool){let gap=sites.length?Math.min(...sites.map(a=>dist(a,v.p))):200
+ if(gap<(D?64:72))continue
+ let score=v.hits.reduce((s,h)=>s+1/(1+3*h.count),0)+Math.min(155,gap)*.044-Math.abs(v.d-57)*.075
+ if(score>best){best=score;pick=v}}
+ if(!pick)break
+ sites.push(pick.p);for(let z of pick.hits)z.count++}
+ if(D)sites.push(...sites.map(p=>({...p,x:400-p.x,s:1})))
+ return {pads:sites,paths}}
+const omens=['','','Die Krone verrät den Riesen. Zerschlage Trugbilder vor dem Platztausch.','Bei fünf Ladungen schlägt der Blitz ein. Aktiviere vorher die Erdung.','Der Bodenschatten kündigt den Tiefflug an. Windschutz löst alle Fesseln.','Uhrwerke verursachen alle 30 Sekunden einen Rücksprung. Trenne die Zwillinge.','Der Ritter verstummt bei einem Konter kurz. In Phase 2 wirkt zuerst nur Kristall.']
+function counterPanel(){
+ let c=g.c,ready=Math.max(0,Math.ceil((g.defend||0)-g.t))
+ return '<div class="row">'+btn(['','','Flutanker','Erdung','Windschutz','Zeitspalt','Parade'][c]+(ready?' · '+ready+' s':''),'counterPlay()','gold',ready>0)+'</div><small>'+['','','Verhindert sechs Sekunden lang den Platztausch.','Entlädt den Sturm und löst den Bann.','Löst Fesseln und erzwingt vier Sekunden Tiefflug.','Schiebt das Abbild zurück und trennt beide Hälften.','Wehrt den nächsten Angriff ab und verkürzt die Stille.'][c]+'</small>'}
+function counterPlay(){
+ if(!g.active||!g.phase||g.c<2||g.defend>g.t||g.end)return
+ g.defend=g.t+16;g.guard=g.t+(g.c===2?6:4)
+ if(g.c===3)g.leaks=0
+ if(g.c===6&&g.silence>g.t)g.silence=Math.max(g.t,g.silence-7)
+ if(g.c===5){let t=g.mon.find(m=>m.twin)||g.mon.find(m=>m.boss);if(t){t.d=Math.max(0,t.d-112);t.slow=g.t+4;t.factor=.08}}
+ for(let p of g.pads)if(p.u){p.lock=0;g.shot.push({x:p.x,y:p.y-60,b:p.x,e:p.y,col:'#91ffeb',life:.4})}
+ ping(740);ui()}
+function escalation(dt){
+ let c=g.c,b=g.mon.find(m=>m.boss),active=g.guard>g.t
+ if(!b||c<2)return
+ if(c===3&&g.clock>=(g.thunder||5)){
+ g.thunder=g.clock+4.5;g.leaks+=g.phase===3?2:1
+ if(g.leaks>=5){g.leaks=0;let p=g.pads.filter(p=>p.u).sort((a,b)=>power(b.u)-power(a.u))[0];if(p&&!active){p.lock=g.t+4;g.shot.push({x:200,y:0,b:p.x,e:p.y,col:'#dfb0ff',life:.5})}}}
+ if(c===5&&g.copyAt&&g.t>=g.copyAt){g.copyAt=0;let u=g.copy
+ enemy(0,{k:u.k,echo:true,hp:64+power(u)*3,d:b.d*.65,speed:u.t===1?52:32,tank:u.t===2,ward:g.t+(u.t===0?2:0)})}
+ if(c===6&&g.clock>=(g.slash||4)){
+ g.slash=g.clock+5;let p=g.pads.filter(p=>p.u).sort((a,z)=>dist(a,b)-dist(z,b))[0]
+ if(active){b.slow=g.t+3;b.countered=g.t+2.5;strike(b,140,0)}
+ else if(p){p.lock=g.t+2.3;g.shot.push({x:b.x,y:b.y,b:p.x,e:p.y,col:'#fc354a',life:.32})}}
+}
+function weather15(){
+ if(g.c<2||g.D)return
+ let h=ctx,t=g.t
+ h.save()
+ for(let j=0;j<20;j++){
+ let x=(19+j*171+t*9)%420-12,y=(j*133+120+Math.sin(j+t)*9)%492
+ h.globalAlpha=.22+.14*Math.sin(t*2+j)
+ if(g.c===2){h.beginPath();h.ellipse(x,y,6+3*Math.sin(j+t),2,0,.2,2.9);h.strokeStyle='#cfffff';h.lineWidth=1.3;h.stroke()}
+ if(g.c===4)line({x,y},{x:x+23,y:y-3},'#ffffff',1)
+ if(g.c===5||g.c===6){y=(y+500-t*11%500)%500;aura(x,y,6,g.c===5?'#ffde87':'#ff4767')}
+ }
+ h.restore()
+ if(!g.phase)return
+ let b=g.mon.find(m=>m.boss)
+ if(!b)return
+ if(g.guard>g.t){circle(b.x,b.y,34+Math.sin(t*5)*4,'#80ffe9',1.8)}
+ if(g.c===6&&g.slash-g.clock<1.6){let p=g.pads.filter(p=>p.u).sort((a,z)=>dist(a,b)-dist(z,b))[0];if(p){line(b,p,'#fd5456',2);circle(p.x,p.y,25,'#fe5454',2)}}
+ if(g.c===3||g.c===5||g.c===2){
+ h.save();h.translate(200,250);h.rotate(t*(g.c===2?-1:.7))
+ for(let i=0;i<12;i++){h.rotate(Math.PI/6);rect(-1,43,2,i%3?5:12,g.c===2?'#b8ffff99':'#ffdea6b0')}
+ h.restore()}}

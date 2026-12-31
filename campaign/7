@@ -1,0 +1,35 @@
+scenes16[61]=[32,'Lass deine Hand am Stein. Wenn ich sie wegnehme, vergisst das Tor, dass es eine andere Seite hat.','Ich spüre deinen Puls. Wie lange stehst du hier?','Seit der letzten Ablösung. Sie haben uns versprochen, dass bei Sonnenaufgang jemand kommt.']
+Object.assign(replies16,{
+60:[-1,'Liv hat den Motor abgestellt. Das Ticken aus Valdoria ist fort.','Im Schnee vor mir führt eine Spur zum Tor. Die Abdrücke sind alle vom selben Fuß. Jemand hat hier gewartet.'],
+61:[32,'Jetzt geht es wieder von beiden Seiten auf. Ich kann die Hand wegnehmen.','Komm mit.','Erst muss ich die Wache austragen. Wenn du das Buch findest, lass eine Zeile für mich frei.'],
+62:[25,'Er hat mich damals unter dem Mantel durch den Wald getragen. Ich war so klein wie sein Handschuh.','Wo ist der Mantel geblieben?','Am Wachturm. Die Vögel haben längst ein Nest daraus gemacht.'],
+63:[32,'Das ist meine Schrift. Jeden Abend kam der Ritter und fragte, ob schon jemand da sei.','Was hast du ihm geantwortet?','Dass ich die erste Hälfte der Nacht übernehme. Mehr konnte ich nicht tun.'],
+64:[-1,'Ich setze mich für einen Augenblick an den Tisch mit dem kleinen Teller.','Unter der Bank steckt ein Stück Kreide. Auf das Holz hat jemand sieben Menschen gemalt. Alle halten sich an den Händen.'],
+65:[25,'Die Farben verschwimmen, wenn du den grauen Streifen herausziehst.','Er trennt sie und hält sie zugleich zusammen.','Der Ritter hat es als Erster verstanden. Er gab seinen Namen her, damit der Streifen blieb.'],
+66:[-1,'Ich habe alle sechs Siegel auf dieselbe Stufe gelegt. Der Stein unter ihnen wurde warm.','Als ich den Anhänger dazulege, wird er federleicht. Von oben klirrt Metall.'],
+67:[7,'Ich habe ihm gesagt, dass er gehen darf. Aber sein Eid ist älter als ich.','Dann muss jemand seine Wache übernehmen.','Oder sieben. Sag mir, was du gelernt hast. Auf dem Hof, mit deinen Elementaren.'],
+68:[7,'Du hast mir einen Weg offengelassen. Warum?','Weil ich dich mit nach Hause nehmen will.','Dann sieh auf sein Schwert. Kurz bevor es fällt, kannst du parieren. Und lass Kristall an der letzten Biegung stehen.'],
+69:[8,'Heute Morgen hat jemand meinen Namen in die Wachliste geschrieben. Ich kann ihn nicht mehr lesen.','Enno ist hier. Er sagt, du hast längst Feierabend.','Dann hör mir noch einmal zu. Was auch immer du wählst, lass nie wieder einen allein davor stehen.']})
+region(6,[
+['Signalfeuer',2,'Markiere die Schatten, bevor sie den Pass erreichen.'],
+['Ablösung',4,'Löse Fesseln und beschleunige die Wache.'],
+['Wildwechsel',0,'Halte beide Seiten im Wurzelgeflecht fest.'],
+['Rückruf',1,'Rufe alle vier Marschrouten ein Stück zurück.'],
+['Kreidekreis',2,'Schilde brechen. Alle markierten Ziele erleiden fünf Sekunden mehr Schaden.'],
+['Graues Glas',3,'Wandle das Licht der vordersten sechs Schatten in Mana um.'],
+['Sechs Siegel',4,'Beschleunige die letzte Verteidigung vor dem Thronsaal.'],
+['Wachwechsel',1,'Dränge Schatten an beiden Gabelungen zurück.'],
+['Letzter Eid',5,'Gib deinem Trupp einen Schild gegen die Leere.'],
+['Parade',6,'Ein roter Strich zeigt den nächsten Schlag. Pariere, um den Ritter zu stoppen.']])
+const pathsHome=[
+[[7,'Ich kann alle sechs Farben sehen. Und zwischen ihnen bleibt noch Raum.'],[0,'Jeder Turm übernimmt eine Nacht. In der siebten ruhen wir alle.'],[7,'Dann will ich wissen, wie der Morgen in Veluna riecht.'],[9,'Am Hafen legt ein Boot an. Tamo zählt die Reisenden. Sieben Hände greifen nach dem Tau. Diesmal zählt er ebenso viele Schatten.']],
+[[7,'Du löst den Eid? Dann ist das Tor ohne Wächter.'],[0,'Es hat jetzt auf beiden Seiten eine Klinke. Enno hat es ausprobiert.'],[7,'Ich hatte vergessen, dass eine Tür auch für Besucher da ist.'],[9,'Im Frühjahr wächst aus dem Zweig von Ixaluna ein Baum vor dem Tor. Unter seinen Ästen deckt Enno den Tisch. Kein Teller bleibt leer.']]]
+function ending(n,replay=false){
+ if(!replay){save.ending=n;persist()}
+ conversation(69,true,false);scene.duo=pathsHome[n-1];scene.epilogue=true;scene.guest=7
+ $('.actors').innerHTML='<div class="actor">'+bust(0)+'</div><div class="actor">'+bust(7)+'</div>'
+ $('.stage').style.backgroundImage='linear-gradient(#04172520,#04172523 40%,#031524b0),url('+art[n===1?9:70]+')'
+ $('.location').innerHTML='<small>Epilog</small><h2>'+(n===1?'Sieben Hände':'Die offene Tür')+'</h2>';speak(0)}
+function finale(){
+ let trophies=[save.leaves,save.lights,save.medals].reduce((n,t)=>n+Object.keys(t||{}).length,0)
+ popup('Das Herz von Amedina','<div class="tag">'+(dev?'Testlauf':'Geschichte abgeschlossen')+'</div><p>'+ends[save.ending-1]+'</p><div class="rule">'+Object.keys(save.stars).length+' / 70 Orte · '+Object.values(save.stars).reduce((a,b)=>a+b,0)+' / 210 Sterne · '+trophies+' / 70 Funde</div>',btn('Reisetagebuch','journal(6,69)')+btn('Weltkarte','world()')+btn('Hauptmenü',dev?'leaveDev()':'home()','gold'))}

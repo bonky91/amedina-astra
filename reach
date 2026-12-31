@@ -1,0 +1,5 @@
+for(let i=1;i<=9;i++){
+ let {paths,pads}=terrain(i,i==8)
+ let d=pads.map(p=>Math.round(Math.min(...Array.from({length:500},(_,j)=>dist(p,pos(paths[p.s],paths[p.s].len*j/499))))))
+ console.log(i,Math.round(paths[0].len),d.join(','),Math.min(...pads.flatMap(p=>pads.filter(v=>v!=p).map(v=>dist(v,p)))))
+}

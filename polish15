@@ -1,0 +1,38 @@
+function stone15(p,sel){
+ let h=ctx,{x,y,u,s}=p,col=s?'#ff8760':u?colors[u.k]:'#fff2bd',a=['','','#92f3ff','#e1b4ff','#faffff','#ffdb71','#bea8ff'][g.c],rim=['','','#347995','#79589e','#648ca7','#ab6736','#534970'][g.c]
+ h.save();h.translate(x,y)
+ if(sel===p)aura(0,0,40,col)
+ h.scale(1,.69)
+ let points=(r,z)=>Array.from({length:8},(_,k)=>[Math.cos((k+.5)*Math.PI/4)*r,Math.sin((k+.5)*Math.PI/4)*r+z]).flat()
+ let b=h.createLinearGradient(-24,-21,23,19)
+ for(let [v,c] of [[0,'#fffae6'],[.24,a],[.45,rim],[.65,'#302b42'],[.89,a],[1,rim]])b.addColorStop(v,c)
+ poly(points(27,10),'#0a111cbc');poly(points(26,7),rim,'#17192a');poly(points(26,4),b,'#17192a')
+ poly(points(23,1),'#373241');poly(points(23,-2),b,'#251824');poly(points(17,-2),'#101d2e',a)
+ for(let k=0;k<8;k++){let t=k*Math.PI/4;seal(Math.cos(t)*20,Math.sin(t)*20-2,2.4,k%2?a:'#ffdd97')}
+ if(sel===p){h.setLineDash([12,6]);h.lineDashOffset=-g.t*20;circle(0,0,30,col,2)}
+ h.restore()
+ if(!u){if(s)seal(x,y,5,col);else{rect(x-6,y-2,12,2.6,col);rect(x-1.3,y-7,2.6,12,col)}}
+ else{
+ if(!u.k)guardian({x,y,u,walking:true})
+ else{let z=y-15+Math.sin(g.t*3+x)*1.6;aura(x,z,24,col)
+ if(!cameo(g.D&&s&&g.foe===7?[atlas[7],502,314,178]:portrait(u.k,u.t),x,z,15))seal(x,z,6,col)
+ circle(x,z,16,'#151326',2.8);circle(x,z,15.5,col,1.3)}
+ circle(x+15,y+9,8,'#0e1624');circle(x+15,y+9,8,col,1);textAt(u.l,x+15,y+9,'#fffada',11)}
+ if(p.lock>g.t){circle(x,y,17,'#17122cbf');textAt('×',x,y,'#ff826e',29)}
+}
+function march15(m,x,y){
+ let h=ctx,t=g.t*(m.fast?13:7)+m.id,z=m.tank?1.18:m.fast?.76:.93
+ h.save();h.translate(x,y);h.scale(z,z);oval(0,4,14,6,'#090d1d75')
+ let col=m.flash>g.t?'#ffffff':colors[m.k]||'#fff3cb'
+ if(m.ward>g.t)circle(0,-6,19,'#abfdff',1.8)
+ for(let j of [-1,1]){oval(j*5,3+j*3*Math.sin(t),4,3,'#201931')}
+ h.translate(0,Math.cos(2*t)*1.3-7)
+ let b=h.createLinearGradient(-9,-12,8,7);b.addColorStop(0,col);b.addColorStop(.4,'#42365f');b.addColorStop(1,'#130d28')
+ if(m.fast)for(let s of [-1,1])poly([s*4,2,s*20,Math.sin(t)*10-10,s*16,1,s*10,5],b,'#211635')
+ poly([-11,11,-8,0,-12,-8,-6,-14,0,-17,9,-12,12,-6,8,0,12,10,0,6],b,'#170e2f')
+ if(m.tank)for(let j of [-1,1]){poly([j*8,-7,j*17,-16,j*13,-2],b,'#140c21');seal(j*12,4,5,col)}
+ oval(0,-5,8,6,'#090b1f')
+ for(let j of [-1,1])oval(j*3,-5,1.8,1.4,col)
+ seal(0,4,3,col);if(m.echo)circle(0,-3,19,'#eaca86',2)
+ h.restore();rect(x-13,y-27*z,26,4,'#241730');rect(x-13,y-27*z,26*Math.max(0,m.hp/m.max),2.6,'#ff6568')
+}

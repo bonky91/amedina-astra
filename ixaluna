@@ -1,0 +1,83 @@
+const epilogues=[null,
+[11,'So! Beide Füße frei. Und du hast sogar den Steg heil gelassen.','Piri, woher kommt der Lehm an deinen Wurzeln?','Von den alten Steinen im Wald. Die atmen seit gestern. Du kannst es selbst hören.'],
+[-1,'Der Lehm ist abgefallen. Unter der siebten Hand ist ein kleiner Ritter eingeritzt.','Ich zeichne ihn in mein Buch. Vom anderen Ufer klingt eine Glocke. Einmal.'],
+[12,'Alle drüben! Die Seile können bleiben.','Wer hat die Glocke geläutet? Ich sah nur einen grauen Handschuh.','Dann hast du mehr gesehen als ich. Frag Piri am Schrein. Er kennt jede Stimme hier.'],
+[11,'Da! Der dritte Schlag ist wieder da.','Der kommt aus meinem Anhänger.','Nein, er kommt von oben. Steck mich in deine Kapuze, wir müssen zu den Baumhäusern.'],
+[12,'Die Kinder haben sich um die schwarzen Früchte gestritten. Ich habe sie alle vergraben.','Alle? Was hältst du hinter dem Rücken?','Eine ist aufgebrochen. Schau, derselbe Ritter wie in deiner Zeichnung. Die Spur führt nach Ixolun.'],
+[-1,'Die unterste Hand ist keine Hand. Es ist ein Panzerhandschuh, genau wie der an der Brücke.','Er hat uns gewarnt. Warum hat jemand versucht, ihn aus dem Stein zu kratzen?'],
+[1,'Du hast den Samen getragen, ohne ihn zu öffnen.','Weil ich gesehen habe, was aus den Früchten kommt.','Dann versuche jetzt, dem Wald zuzuhören. Im Garten unter dem Turm erwarte ich dich zur Prüfung.'],
+[1,'Du hast gewonnen. Aber behalte die Kristalle noch einen Augenblick.','Der Baumhüter ruft. Warum antwortest du ihm nicht?','Er hört mich nicht mehr. Zerschlage die drei Schattenwurzeln am Riss. Dann kann ich zu ihm durchdringen.']]
+const trials=[null,
+['Lichter im Moor','Im Nebel nehmen Irrlichter nur ein Viertel Schaden. Piris Licht deckt sie auf.','Glühpollen',12,11,'Drei Irrlichter kitzeln mich an den Wurzeln. Soll ich sie heller leuchten lassen?','8 s Licht','+70 Mana'],
+['Die siebte Kerbe','Steinwächter tragen Rüstung. Brich sie mit der Rune, sobald mehrere auf dem Weg sind.','Rune brechen',13,0,'Die Kerbe passt zu meinem Anhänger. Soll ich die Rune zweimal laden?','Kurze Abklingzeit','+3 Leben'],
+['Ein zweiter Schlag','Nachtflügel beschleunigen in der Brückenmitte. Die Glocke hält die ganze Gruppe an.','Glocke',15,12,'Ich kann die Glocke länger schwingen. Oder wir spannen ein zweites Seil.','Langer Halt','Kein Rückenwind'],
+['Das dritte Echo','Quellgeister heilen nahe Schatten. Markiere sie oder spüle die Gruppe zurück.','Flutstoß',14,11,'Die Strömung teilt sich hier. Welchen Arm soll ich öffnen?','Stärkere Flut','Heilung halbieren'],
+['Feuer in den Kronen','Glutmotten betäuben Podeste auf halbem Weg. Der Regen löst die Sperre und schützt kurz.','Löschregen',11,12,'Ich habe noch Wasser und zwei freie Hände. Was brauchst du?','Langer Schutz','+85 Mana'],
+['Die offene Pyramide','Splitterkäfer zerfallen in zwei schnelle Larven. Das Sonnenzeichen verhindert die Teilung.','Sonnenzeichen',14,0,'Die Scheibe lässt sich drehen. Ich kann die Sonne bündeln oder ihre Kraft speichern.','Langes Zeichen','Volle Nova'],
+['Schwarze Früchte','Saatträger rufen Verstärkung am Turm. Die grüne Flamme verbrennt ihre Saat.','Grüne Flamme',12,1,'Der Wald kann deine Zauber nähren oder den Keim im Inneren der Früchte versengen.','Langes Feuer','Schneller Regen'],
+null,
+['Der letzte Hüter','Drei Wurzeln schützen den Hüter. Tippe auf die Wurzeln. Der Bann löst Ranken und bremst den Ansturm.','Wurzelbann',16,11,'Ich kenne den Baumhüter. Wenn wir ihn verletzen, schlägt er blind um sich. Lass mich dir helfen.','Langer Bann','+95 Mana']]
+const sets=[null,
+['ssvssvss','vssvfsfvsv','ffvvsavsvsf','avsvfvsvvass','vfvavvsvfavve'],
+['asasassa','aassaafssa','affasasaafa','aavaavsfaava','aafvaafaasve'],
+['fsffssfsf','ffsaffsaff','ffvasffvfffs','asfffaffffasf','fftffffaffffe'],
+['sshsasfss','ahssafhssa','ashffasfhas','avhsvfahsvfa','ashafvhafhsae'],
+['sgfsgfsgfs','gafgafgsffs','vhgfafghgfas','gagvfagvffag','gfahggfavgfae'],
+['sbsbssbs','baasbsbfs','bfsbhbsbfab','ababbhfbsbfa','bhbafbbfbsabe'],
+['stsfstass','ttaffttfss','tgbstafgbts','afthgtbfttba','ttgbhtgftbtae'],
+null,['sfasfasfas','abassafbfa','gvhfafgvaas','tfbgafhftaf','agthbafbhgtfa','ssffssasfsasfs']]
+const ixNames={s:'Rankenwicht',f:'Nachtflügel',a:'Steinwächter',v:'Irrlicht',h:'Quellgeist',g:'Glutmotte',b:'Splitterkäfer',t:'Saatträger',e:'Anführer',l:'Larve'}
+const elite=split('|Moorläufer|Torwächter|Sturmschwinge|Quellenschlund|Glutkönigin|Obsidianpanzer|Kronenschrecken')
+function forest(){return g.i>0&&g.i<10&&!g.D}
+function ixPending(){return forest()&&g.w===2&&!g.active&&!g.gift}
+function ixGift(n){if(!ixPending())return;g.gift=n
+if(n===2){let a=g.team[0];a.mana+=({1:70,5:85,9:95})[g.i]||0;if(g.i===2)a.hp+=3;if(g.i===6)g.charge=100}
+checkpoint();ui();ping(650)}
+function ixPanel(){
+let [title,tip,ability,cd,id,question,l,r]=trials[g.i],j=g.active?g.w-1:g.w,pack=sets[g.i][j]||'',m=g.mon.find(m=>m.elite)
+let s='<div class="logbook"><div class="tag">Ixaluna · '+(j+1)+' / '+g.max+'</div><strong>'+title+'</strong><div class="knots">'+sets[g.i].map((x,i)=>'<i class="'+(i<j?'passed':i===j?'now':'')+'"></i>').join('')+'</div><small>'+(g.active?m?elite[g.i]+' · '+Math.ceil(m.hp)+' LP':g.phase?warning():g.amount-g.spawn+g.mon.length+' übrig · '+tip:'Als Nächstes · '+[...new Set(pack)].map(t=>t==='e'?elite[g.i]:ixNames[t]).join(', '))+'</small></div>'
+if(ixPending())return s+'<div class="tamo">'+bust(id)+'<small><b>'+cast[id]+'</b>　'+question+'</small></div><div class="row">'+btn(l,'ixGift(1)')+btn(r,'ixGift(2)')+'</div>'
+if(g.active){let left=Math.ceil((g.skillReady||0)-g.t),on=Math.ceil((g.skillEnd||0)-g.t)
+s+=btn(ability+(on>0?' · wirkt '+on+' s':left>0?' · '+left+' s':' · bereit'),'ixCast()','wide '+(left>0?'':'forestBtn'),left>0)}
+else s+='<div class="info">'+tip+'</div>'
+return s}
+function ixCast(){
+ if(!forest()||!g.active||g.skillReady>g.t)return
+ let i=g.i,boost=g.gift===1;g.skillReady=g.t+trials[i][3]*(i===2&&boost?.58:1)
+ g.skillEnd=g.t+([0,5,1,2.4,1,4,5,5,0,3][i])*(boost?1.65:1)
+ if(i===5||i===9)for(let p of g.pads)if(!p.rootId)p.lock=0
+ for(let m of g.mon.slice()){
+ if(i===2){m.armor=0;strike(m,38,0)}
+ if(i===4)m.d=Math.max(0,m.d-g.paths[0].len*(boost?.29:.17))
+ if(i===7&&m.kind==='t')m.seedless=true
+ if(i===9&&m.obj)strike(m,88,0)
+ g.shot.push({x:m.x,y:m.y-60,b:m.x,e:m.y,life:.31,col:'#b0ff9a'})}
+ ping(740);ui()}
+function ixSpawn(t=sets[g.i][g.w-1][g.spawn],d=0){
+let i=g.i,n=g.w,k=t==='e'?' avafgat'[i]:t,base=35+i*6+n*14
+let hp=base*({f:.72,v:.76,a:1.55,b:1.08,g:.98,h:1.1,t:1.25,l:.36}[t]||1)
+let m=enemy(0,{kind:t,elite:t==='e',d,fast:'fgvl'.includes(t),tank:'abte'.includes(t),k:0,speed:t==='e'?25:({f:69,v:49,a:26,b:33,g:57,h:36,t:32,l:73}[t]||40),hp:t==='e'?530+115*i:hp,armor:t==='a'?6+i*.6:0})
+m.beat=g.t+1.6;return m}
+function ixMove(m,dt){
+let i=g.i,q=m.d/g.paths[0].len,on=g.skillEnd>g.t,kind=m.kind
+if(m.hp<=0)return 1
+if(kind==='h'&&m.beat<g.t){m.beat=g.t+1.8;for(let a of g.mon)if(a!==m&&a.hp>0&&dist(m,a)<83&&!a.obj&&!a.boss){a.hp=Math.min(a.max,a.hp+a.max*(i===4&&g.gift===2?.07:.14));a.healed=g.t+.42}}
+if(kind==='g'&&!m.used&&q>.48){m.used=true
+if(!(i===5&&on)){let p=g.pads.filter(p=>p.u&&!p.rootId).sort((a,b)=>dist(m,a)-dist(m,b))[0];if(p)p.lock=g.t+3.4}}
+if(kind==='t'&&!m.used&&q>.56){m.used=true;if(!m.seedless&&!(i===7&&on)){ixSpawn('l',m.d);ixSpawn('l',m.d-18)}}
+if(i===3){if(on)return 0;if(g.gift!==2&&q>.31&&q<.74&&m.fast)return 1.65}
+if(i===9&&on&&!m.obj)return m.boss?.62:.16
+return 1}
+function ixBoss(){
+g.phase=1;g.event=8;g.leaks=0;g.mirror=0;g.enrage=0
+let len=g.paths[0].len
+enemy(0,{boss:true,hp:3550,speed:len/55,k:0})
+for(let j of [0,1,2]){
+ let root=enemy(0,{obj:true,d:len*(.21+j*.27),speed:0,hp:275,k:0})
+ let p=g.pads.filter(p=>!p.rootId).sort((a,b)=>Number(!!a.u)-Number(!!b.u)||dist(a,root)-dist(b,root))[0]
+ p.rootId=root.id;p.lock=g.t+999;root.slot=g.pads.indexOf(p)}
+}
+function ixDuel(){
+if(g.c!==0||!g.D)return
+if(g.w===3||g.w===6||g.w===9)for(let s of [0,1])enemy(s,{hp:75+g.w*28,speed:29,tank:true,champion:true})
+}

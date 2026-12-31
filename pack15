@@ -1,0 +1,10 @@
+exec(open('pack14').read().split("s=open('ui')")[0])
+for i in range(20,70):
+ c,j=divmod(i,10)
+ n=8*(c-2)+j if j<8 else (40 if j==8 else 45)+c-2
+ imgs[i+9]=src(f'mats/{n//4}-{n%4}.webp')
+imgs.extend(map(src,['dais.webp','faces.webp','kings.webp']))
+s=open('ui').read()+open('style15').read()+'<script>const art='+json.dumps(imgs)+','+aud+';\n'+open('game.js').read()+'</script>'
+assert len(imgs)==93 and s.count('</script>')==1
+open('Amedina-0.15.html','w').write(s)
+print(len(s))

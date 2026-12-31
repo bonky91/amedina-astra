@@ -1,0 +1,8 @@
+set -e
+python update
+node --check game.js
+python check.py
+sed 's/buy(ps\[0\],0,1)/buy(ps[0],0,i==39?0:1)/' run.js > sim11
+sed -i "s/if(g.cd<=0/if(g.curse>g.t)unseal();if(g.cd<=0/" sim11
+node sim11
+cat sim game.js verify > verify11; node verify11

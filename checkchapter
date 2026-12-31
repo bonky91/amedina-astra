@@ -1,0 +1,10 @@
+set -e
+python build16 $1
+node --check game.js
+python release $1
+python - "$1" <<'PY'
+import sys
+s=open('Amedina-Kapitel-'+sys.argv[1]+'.html').read().split('<script>')[-1].split('</script>')[0]
+open('real16','w').write(open('actual15').read()+s+open('chaptertest').read())
+PY
+node real16

@@ -1,0 +1,10 @@
+const assert=require('node:assert')
+save.fx=false;start(0);checkpoint();const pre=JSON.stringify(save);let raw=localStorage.amedina3
+enterDev();assert(dev)
+for(let i=0;i<70;i++){brief(i);assert(scene.i===i);while(scene)speak(1)
+start(i,i%10===8,0,Math.floor(i/10)+1);cheat(0);cheat(1);cheat(2);cheat(3);assert(g.w===g.max&&g.god)
+if(i%10==8){step(.1);assert(g.mon.every(m=>m.s?m.k===0:m.k===g.foe%7))}
+cheat(4);if(i%10===9){assert(scene.end);while(scene)speak(1)}
+journal(Math.floor(i/10),i);conversation(i,false,true);exitScene()}
+leaveDev();assert.equal(JSON.stringify(save),pre);assert.equal(localStorage.amedina3,raw)
+console.log('all story, dev, progression isolation tests passed')

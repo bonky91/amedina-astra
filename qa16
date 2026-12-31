@@ -1,0 +1,3 @@
+set -e
+bash checkchapter $1
+cat sim game.js simcampaign >sc; node sc

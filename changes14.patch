@@ -1,0 +1,349 @@
+--- v13	2026-12-30 21:57:13.475620098 +0100
++++ v14	2026-12-30 22:03:59.657732461 +0100
+@@ -190,7 +190,7 @@
+ 
+ const locals={"0": [10, "Ich habe zwölf Fahrgäste übergesetzt. Zwölf Münzen im Beutel. Und jetzt zähle ich dreizehn Schatten am Steg.", "Ist noch jemand unter Deck, Fährmann?", "Unter Deck ist nur Ballast. Sieh mal, der da löst sich gerade vom Holz.", "Mein Anhänger wird heiß. Bring die Leute durchs Tor, Tamo. Ich halte die Schatten hier auf!"], "1": [11, "He! Auf dem nächsten Brett stehst du auf meinem Fuß.", "Entschuldige. Ich dachte, das wäre ein Zweig.", "Ist es auch. Der Rest von mir steckt im Schlamm. Wenn du mir hilfst, zeige ich dir, wer den Steg von unten annagt."], "2": [-1, "Auf dem Stein sind dieselben sechs Farben wie an meiner Spange. Jemand hat die Zwischenräume mit frischem Lehm gefüllt.", "Seltsam. Der Lehm pulsiert im Takt meines Anhängers. Ich lasse ihn lieber, wo er ist."], "3": [12, "Wenn die Glocke zweimal schlägt, schneide ich die Seile durch.", "Auf der anderen Seite sind noch Leute!", "Deswegen warte ich ja auf den zweiten Schlag. Gib mir Zeit, die Letzten herüberzuholen."], "4": [11, "Psst. Der Wasserfall schluckt die leisen Schläge. Leg dein Ohr hier an meine Rinde.", "Einer für dich, einer für den Wald. Wo ist der dritte?", "Genau das wollte ich dich fragen. Seit gestern ist da nur noch ein Loch im Takt."], "5": [12, "Die Kinder haben dir etwas aus dem Baumhaus heruntergeworfen.", "Ein Zweig? Der dreht sich ja in meiner Hand.", "Er zeigt nach Ixolun. Da steht der älteste Baum, den wir je auf Wanderschaft gesehen haben."], "6": [-1, "Die Pyramide wirft ihren Schatten auf sechs Hände. Und da unten, unter all dem Moos, ist noch eine.", "Die Finger sind nach oben gebogen. Als hätte jemand versucht, die Splitter aufzufangen."], "10": [-1, "Gestern war der Zweig noch grün. Jetzt ist er voll Sand. Wenn ich ihn schüttle, klingt er wie Tamos Münzbeutel.", "Eine Wurzel bohrt sich durch das Leder meiner Tasche. Sie zeigt Richtung Küste."], "11": [13, "Eine Laterne für den Weg? Heute die zweite zum halben Preis.", "Mitten am Tag?", "In Qamis zählen wir mittags die Schatten. Heute fehlen siebzehn. Wer seinen sucht, braucht Licht von zwei Seiten."], "12": [13, "Behalte dein Geld. Das Glas hier bezahlst du mir mit einem Gefallen.", "Was soll ich tun?", "Falls du die Karawane findest, sag meiner Schwester, sie schuldet mir noch eine Partie Würfel. Der Sand zeigt dir den Weg."], "13": [14, "Du siehst zwei Sonnen. Welche von beiden soll ich für dich verschlingen?", "Warte. Wenn ich einen Kiesel ins Wasser werfe, zittert nur die linke.", "Gut beobachtet. Dann kannst du auf dem Rückweg vielleicht auch meinen echten Schatten erkennen."], "14": [-1, "Eine Zeile im Mosaik fehlt. Der Meißel ist an derselben Stelle drei Mal abgerutscht.", "Wer hier einen Namen ausgelöscht hat, dem zitterte die Hand."], "15": [13, "Bleib stehen. Zähl die Schritte nach deinem letzten.", "Eins, zwei … jetzt laufen sie vor uns!", "So fing es an, als die Karawane verschwand. Diesmal laufe ich ihnen nicht hinterher."], "16": [-1, "Unter der Salzkruste steckt blaues Glas. Als ich es anfasse, frieren meine Finger daran fest.", "Ich kann das Meer hören. Bis zur Küste sind es vier Tagesreisen."], "20": [17, "Heb die Flasche am Hals hoch. Das Siegel verträgt kein Süßwasser.", "Seit wann bringen Wellenrosse Flaschenpost?", "Seit die Menschen aufgehört haben, ihre Briefe zu öffnen."], "21": [17, "Zwei Höhlen schmecken nach Salz. Die dritte schmeckt nach Sand.", "Da vorne liegt ein Würfel aus Qamis. Sind hier Händler durchgekommen?", "Ja. Eine Frau hat mich gebeten, ihrem Bruder auszurichten, dass er diesmal die Würfel mitbringen soll."], "22": [15, "Ich drehe seit Sonnenaufgang an dieser Kurbel. Der schwarze Strahl bleibt auf den Booten.", "Und wenn wir die Linse abdecken?", "Dann findet die letzte Fähre nicht nach Hause. Halte mir die Treppe frei, ich tausche das Glas."], "23": [15, "Die Möwen haben heute kein einziges Mal geschrien.", "Vielleicht sind sie satt?", "Die hier? Niemals. Schau unter den Steg. Da fährt ein Schiff mit gesetzten Segeln auf dem Meeresgrund."], "24": [-1, "Das Fährseil spannt sich stromaufwärts. Tamo hätte gesagt, dass Wasser nur bergab fließt.", "Jetzt schwimmt sogar das Treibholz den Hügel hinauf. Ich muss die Brücke sichern."], "25": [16, "Das Siegel kenne ich. Für diesen Brief habe ich mein schnellstes Boot gebaut.", "Ist der Bote je zurückgekehrt?", "Ich stehe doch vor dir. Das Boot allerdings läuft noch immer irgendwo da draußen."], "26": [-1, "Das Papier zerfällt am Rand. „Hört die siebte Stimme an.“ Darunter kann ich sechs Unterschriften lesen.", "Die Tinte der ersten ist noch nass."], "27": [17, "Welcher Mond bringt dich sicher zum Turm?", "Der ganz links. Nur unter ihm zittern die Wellen.", "Dann steig auf. Die beiden anderen versuchen gerade, uns einzuholen."], "30": [18, "Hörst du das Knistern? Seit gestern hält der Amethystene den Blitz über uns fest.", "Wie viele sind noch im Dorf?", "Zwei Familien und mein Vater. Er behauptet, die Esse brauche ihn. Ich hole ihn. Bewach den Weg."], "31": [-1, "Da sind Fußspuren unter dem Eis. Ich sehe Rüstungen, aber keine Gesichter.", "Einer der Helme dreht sich, wenn ich mich bewege. Besser, ich bleibe in der Nähe des Ufers."], "32": [18, "Fünf Schläge aus dem Berg. Dann hat es unseren Turm getroffen.", "Immer nach dem fünften?", "Immer. Merk dir das, wenn du zum Gipfel gehst."], "33": [19, "Meine Tochter schickt dich, was? Ich gehe, sobald das Eisen kalt ist.", "Euer Herd ist voller Schnee.", "Eben. Und der Amboss glüht noch immer. Irgendetwas stimmt da oben ganz und gar nicht."], "34": [19, "Die Kerbe hier hat meine Zange hinterlassen. Den Schild habe ich vor vierzig Wintern repariert.", "Warum fehlt das Wappen?", "Sein Träger wollte keins. Hat den Lohn in die Schale für die Waisen gelegt und ist gegangen."], "35": [20, "Zwei Eingänge. Eine Brücke. Dein Blick fliegt zu oft hin und her.", "Dann stelle ich die Wache an den Zusammenfluss.", "Und ich behalte von hier oben die Höhlen im Auge. Wenn ich rufe, kommen sie von beiden Seiten."], "36": [20, "Du suchst das Ende der Spur? Sie führt in die Wolken.", "Hier draußen kann doch niemand einfach …", "Hier lag eine Insel vor Anker. Ich habe auf ihrem höchsten Mast geschlafen."], "40": [21, "Fang die Leine! Und um Himmels willen, wickle sie dir nicht um die Hand.", "Was hält das andere Ende fest?", "Mein Luftschiff. Wenn wir Pech haben, gleich auch diese halbe Insel."], "41": [22, "Du riechst nach Schnee. Hast du den Falken gesehen?", "Er schläft jetzt auf einem Felsen am Grat.", "Dann bringen wir ihm seinen Mast zurück. Wenn wir nur herausfinden, wohin der Hafen treibt."], "42": [21, "Lass die Bremse los! Das Rad muss rückwärts laufen.", "Aber dann sinken wir doch.", "Langsam, ja. Ohne das Rad wären wir schon vor einer Minute unten gewesen."], "43": [-1, "Die Feder steigt im Wasserfall nach oben. Am Rand ist sie schwarz, in der Mitte noch silbern.", "Mein Anhänger zieht in dieselbe Richtung. Ich hoffe, der Leviathan lebt noch."], "44": [22, "Auf der Karte war ein Stück Himmel, das man zusammenfalten konnte.", "Hast du es gefressen?", "Nur eine Ecke. Der Silberne hat den Rest im Turm versteckt."], "45": [-1, "Wenn die Windkugel meinen Namen rückwärts spricht, kribbelt es in meinen Zähnen.", "Ich antworte ganz leise. Aus der Kugel dringt eine fremde Stimme. „Öffnet das Tor.“"], "46": [21, "Die Uhr hing im Tauwerk, als die Insel auseinanderbrach. Sie geht nur eine Stunde weit.", "Dieselbe Stimme wie in der Windkugel!", "Dann bring sie dem Goldenen. Ich fliege schon mal voraus und mache die Werft klar."], "50": [-1, "Dreizehn Schläge. Beim letzten sind alle Leute gleichzeitig stehen geblieben.", "Jetzt laufen sie weiter. Nur ein alter Mann neben mir zählt immer noch an den Fingern nach."], "51": [21, "Da bist du ja! Hier, der Hangarschlüssel. Versteck ihn unter deinem Umhang.", "Warum flüsterst du?", "Am Nebentisch sitzt der Mann, der gerade befohlen hat, alle Luftschiffe am Boden zu halten."], "52": [21, "Wenn ich das Glasdach öffne, sehen sie uns vom Palast aus.", "Wie lange brauchst du, bis der letzte Frachter in der Luft ist?", "Bis die Schatten am Tor sind, wenn du nichts tust. Ein bisschen länger wäre mir lieber."], "53": [-1, "Die Brücke hebt sich, und ein kleines Mädchen lässt die Hand seiner Mutter los.", "Ich erreiche sie nie rechtzeitig. Die Uhr aus den Wolken … vielleicht reicht eine einzige Sekunde."], "54": [23, "Die Akte zum Pakt? Drittes Regal, hinter den Steuerlisten.", "Du musstest gar nicht nachsehen.", "Ich lese sie jeden Abend. In der Hoffnung, dass irgendwann eine andere Unterschrift unter dem Befehl steht."], "55": [23, "Zieh an der Kordel, wenn die Wache wegschaut.", "Hinter den Bannern ist noch ein Bild. Ein Mann hält die Sonne in beiden Händen.", "So sah die Parade früher aus. Wir haben einmal alle sieben gefeiert."], "56": [24, "Gestern habe ich diese Hecke geschnitten. Heute halte ich wieder die Samen in der Hand.", "Kann man so auch einen Fehler rückgängig machen?", "Ich erinnere mich noch an jeden einzelnen Ast. Frag den Goldenen, woran er sich erinnert."], "60": [21, "Weiter kann ich dich nicht bringen. Hinter dem Pass vereisen die Steuerseile.", "Wie finde ich dich auf dem Rückweg?", "Du kennst doch die dreizehnte Stunde. Wenn sie schlägt, bin ich hier. Versprochen."], "61": [-1, "Sechs Steine im Bogen. Auf der Südseite haben sie geleuchtet. Von hier sehen sie aus wie kalte Asche.", "Als ich die Hand auf die Mauer lege, drückt jemand von der anderen Seite dagegen."], "62": [25, "Tritt neben die Wurzeln, kleiner Wanderer. Sie träumen, dass sie noch leben.", "Wer hat hier zuletzt einen Baum blühen sehen?", "Ich. Damals hatte ich noch kein Geweih."], "63": [-1, "Ich fahre mit dem Finger über die leere Wachliste. Immer an derselben Stelle ist das Papier dünn gerieben.", "Ein Abdruck von einem Handschuh aus Metall. Jede Nacht, Zeile für Zeile."], "64": [25, "Die Leute ließen dem Wächter jeden Abend einen Teller stehen.", "Kam er jemals zum Essen?", "Einmal. Er saß bis zum Morgen bei einem Kind, das Angst vor der Dunkelheit hatte."], "65": [-1, "Im Teich sehe ich mein Spiegelbild und sechs Farben. Dazwischen liegt ein schmaler grauer Streifen.", "Ich bewege die Hand. Der Streifen bleibt. Zum ersten Mal sehe ich, was die Splitter zusammenhält."], "66": [25, "Von hier an musst du allein gehen. Mein Geweih passt nicht durch das Tor.", "Du könntest es abwerfen.", "Ja. Aber dann vergisst der Wald, wie seine Äste aussahen."]}
+ const cast=split('Lehrling|Der Smaragdene|Der Topasene|Der Azurene|Der Amethystene|Der Silberne|Der Goldene|Der Graue|Der Ritter|Chronik|Tamo · Fährmann|Piri · Rankenwichtel|Yara · Waldläuferin|Nadir · Händler|Sphinx der Oase|Mara · Leuchtfeuerwache|Jorek · Bootsbauer|Neris · Wellenross|Edda · Wache|Bryn · Schmied|Sturmfalke|Liv · Pilotin|Fenn · Wolkenfuchs|Silas · Archivar|Ila · Gärtnerin|Hirsch des Waldes')
+-function meeting(i,end=false){
++function meeting(i,end=false){if(i>=10&&i<20)return qScene(i,end);
+ if(i>0&&i<9&&end){let [guest,a,b,c]=afterIx[i];return {guest,duo:guest<0?[[0,a],[0,b]]:[[guest,a],[0,b],[guest,c]]}}
+ if(i===0&&end)return {guest:10,duo:[[10,'Zwölf Leute in Sicherheit. Und der dreizehnte Schatten?'],[0,'Er hat etwas verloren. Einen Zweig, der an meinem Ärmel zupft.'],[10,'Den kenne ich! Piri. Bring ihn zum Sumpfsteg und pass auf, wo du hintrittst.']]}
+ let c=Math.floor(i/10),custom=locals[i],guest=(!end&&custom)?custom[0]:c+1
+@@ -293,10 +293,10 @@
+ let hist=chronicle.slice(0,total+1).map((t,j)=>'<h3>'+(j?realms[j-1]:'Das Herz von Amedina')+'</h3><p>'+t+'</p>').join('')
+ let entries=places.map((n,j)=>Math.floor(j/10)==c?btn((j%10+1)+'　'+(dev||save.seen?.[j]||j<=save.open?n:'Unentdeckt'),'journal('+c+','+j+')',j==i?'gold':'',!(dev||save.seen?.[j]||j<=save.open)):'').join('')
+ let body=i<0?hist+(save.ending?'<h3>Dein Pakt</h3>'+ends[save.ending-1]:''):'<div class="scenic" style="background-image:url('+art[9+i]+')"></div><h2>'+label(i)+'</h2><p>'+story[i]+'</p>'+transcript(i)+btn(meeting(i).guest<0?'Monolog abspielen':'Gespräch abspielen','conversation('+i+',false,true)','gold')
+-+((i%10==9||i<9)&&(dev||save.stars[i])?btn('Nachspiel','conversation('+i+',true,true)'):'')
+++((i%10==9||i<19)&&(dev||save.stars[i])?btn('Nachspiel','conversation('+i+',true,true)'):'')
+ page(c+2,'<section class="book"><div class="pane">'+btn('‹ Hauptmenü','home()')+'<h1>Reisetagebuch</h1>'+btn('Die bisherige Geschichte','journal('+c+')','wide')+btn('Begegnungen & Gedanken','encounters()','wide')+'<div class="chips">'+realms.map((n,j)=>btn(j*10>save.open?'◇':n,'journal('+j+','+j*10+')',j==c?'on':'',j*10>save.open)).join('')+'</div><div class="list">'+entries+'</div></div><article class="pane">'+body+'</article></section>')}
+ function enterDev(c=0){
+- if(!dev){regular=save;save={...save,stars:{...save.stars},leaves:{...save.leaves},seen:{...save.seen},run:null,open:69};dev=true}
++ if(!dev){regular=save;save={...save,stars:{...save.stars},lights:{...save.lights},leaves:{...save.leaves},seen:{...save.seen},run:null,open:69};dev=true}
+  page(c+2,'<div class="pane" style="max-width:760px;margin:auto"><div class="tag">DEV · Testmodus</div><h1>Alle Level testen</h1><p>Deine Kampagne bleibt unverändert. Im Kampf öffnet DEV die Cheats. Die letzten beiden Level jedes Kapitels sind Duell und Boss.</p><div class="chips">'+realms.map((r,j)=>btn(r,'enterDev('+j+')',j==c?'on':'')).join('')+'</div><div class="list">'+places.map((p,j)=>Math.floor(j/10)==c?btn(label(j)+(j%10==9?' · Boss':j%10==8?' · Duell':''),'brief('+j+')',j%10>=8?'gold':''):'').join('')+'</div><div class="row">'+btn('Tagebuch','journal('+c+')')+btn('Freies Duell','duel()')+btn('Testmodus verlassen','leaveDev()')+'</div></div>')}
+ function leaveDev(){save=regular;regular=null;dev=false;home()}
+ function cheats(){if(!dev||!g||g.end)return
+@@ -386,7 +386,7 @@
+  if(!m.s&&g.foe===7){let p=g.pads.filter(p=>p.u&&!p.s).sort((a,b)=>dist(a,m)-dist(b,m))[0];if(p)p.lock=g.t+1.4;return}
+  if(m.k===1||m.k===3){for(let a of g.mon)if(a.hp>0&&a.s==m.s&&dist(a,m)<74)a.hp=Math.min(a.max,a.hp+a.max*.14)}
+  else if(m.k==4||m.k==5)m.speed*=1.32
+- else m.ward=g.t+1.25}
++ else if(!(g.c===1&&!m.s&&qOn()))m.ward=g.t+1.25}
+ 
+ const realms=split("Ixaluna|Qir’Zahara|Azurmeer|Veyrkholt|Himmelsinseln|Valdoria|Castrum Nocturnus"),mages=split("Smaragdener|Topasener|Azurener|Amethystener|Silberner|Goldener|Grauer"),el=split("Kristall|Natur|Sand|Wasser|Blitz|Wind|Licht"),colors=split("#83f5ff|#93ee71|#ffad54|#69afff|#d097ff|#d9edff|#ffe781"),bosses=split("Verdorbener Baumhüter|Schatten-Sphinx|Verdorbener Tidenriese|Donnerkoloss|Himmelsleviathan|Schatten-Ich|Der namenlose Ritter")
+ const places=split("Hafen Veluna|Sumpfsteg|Dschungelruinen|Hängebrücke|Wasserfall-Schrein|Baumkronen-Dorf|Ixolun-Pyramide|Smaragdener Turm|Prüfung am Turmfuß|Kristallriss|Wüstenrand|Stadt Qamis|Karawanenbasar|Palmenoase|Ruinen|Roter Canyon|Salzsee|Topasener Sonnenturm|Sonnenplatz-Prüfung|Sphinx|Salzmarsch|Drei Meereshöhlen|Steinerner Leuchtturm|Möwenhafen|Flussfurt-Brücke|Walddorf|Kliffwald|Azurener Turm|Prüfungsterrasse|Großer Strudel|Dorf am Bergfuß|Gefrorener See|Wachturm|Wikingerstadt|Frostgard|Eishöhlen|Gletschergrat|Amethystener Turm|Prüfungsplateau|Eisgipfel|Gezeitenwacht|Hafenmeer|Windmühleninsel|Wasserfallinsel|Sternwarte|Insel der Windkugel|Zerbrochene Insel|Silberner Turm|Turmgarten|Arena|Fachwerkviertel|Taverne am Fluss|Luftschiffwerft|Große Flussbrücke|Adelsviertel|Paradeplatz|Palastgärten|Palast|Goldener Turm|Schatten-Ich|Passweg|Das Graue Tor|Toter Wald|Zerbrochener Wachturm|Verlassenes Dorf|Kristallteich|Burgtreppe|Burghof|Prüfung des Grauen|Namenloser Ritter")
+@@ -405,13 +405,13 @@
+ document.addEventListener('click',audio)
+ function ping(f){if(!save.fx)return;try{ac??=new AudioContext();let o=ac.createOscillator(),v=ac.createGain();o.frequency.value=f;v.gain.value=.045;v.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+.22);o.connect(v).connect(ac.destination);o.start();o.stop(ac.currentTime+.23)}catch{}}
+ function label(i){return (1+Math.floor(i/10))+'-'+(i%10+1)+' · '+places[i]}
+-function home(){page(0,'<div class="hero" aria-label="Amedina – Die Sieben Türme" style="background-image:url('+art[0]+')"><div class="menu">'+btn(save.run?'Weiter spielen':save.open?'Weiter · '+label(save.open):'Reise beginnen','resume()','gold')+btn('Kampagne','world()')+btn('Duell gegen KI','duel()')+btn('Reisetagebuch','journal()')+'<div class="mini">'+btn('Einstellungen','settings()')+btn(dev?'DEV ✓':'DEV','enterDev()','dev')+'</div><small>AMEDINA   ◆   0.13</small></div></div>')}
++function home(){page(0,'<div class="hero" aria-label="Amedina – Die Sieben Türme" style="background-image:url('+art[0]+')"><div class="menu">'+btn(save.run?'Weiter spielen':save.open?'Weiter · '+label(save.open):'Reise beginnen','resume()','gold')+btn('Kampagne','world()')+btn('Duell gegen KI','duel()')+btn('Reisetagebuch','journal()')+'<div class="mini">'+btn('Einstellungen','settings()')+btn(dev?'DEV ✓':'DEV','enterDev()','dev')+'</div><small>AMEDINA   ◆   0.14</small></div></div>')}
+ function settings(){popup('Einstellungen',dev?'DEV · Änderungen gelten nur bis zum Verlassen des Testmodus.':local?'Fortschritt und laufende Partie werden lokal in diesem Browser gesichert.':'Speichern ist hier gesperrt. Nutze einen normalen Browser.',btn('Musik '+(save.sound?'an':'aus'),'save.sound=!save.sound;persist();settings()')+btn('Schwierigkeit · '+(save.hard?'Meister':'Reise'),'save.hard=!save.hard;persist();settings()','wide')+'<p class="sub">Meister verstärkt Gegner ab der nächsten Partie. Bosse rufen zusätzliche Wächter und die KI setzt häufiger Zauber ein.</p>'+btn('Effekte '+(save.fx?'an':'aus'),'save.fx=!save.fx;persist();settings()')+btn('Zurück','dlg.close()','wide'))}
+ function world(){page(1,'<div class="grid"><div class="map" style="background-image:url('+art[1]+')">'+(save.open<60?'<div style="position:absolute;inset:10% 22% 55% 36%;background:radial-gradient(#121820 45%,transparent 73%);display:grid;place-items:center;font-size:30px">?</div>':'')+'</div><div class="pane"><div class="tag">'+Object.keys(save.stars).length+' / 70 Level</div><h1>Weltkarte</h1><p>Das Herz von Amedina ist zerbrochen. Folge dem Riss und vereine die sechs Farbkräfte.</p><div class="list">'+realms.map((n,i)=>btn((i+1)+'　'+(i===6&&save.open<60?'Versiegelt':n)+'　'+(i*10>save.open?'⚿':Object.keys(save.stars).filter(k=>Math.floor(k/10)==i).length+'/10'),'chapter('+i+')',Math.floor(save.open/10)==i?'gold':'',i*10>save.open)).join('')+'</div>'+btn('‹ Hauptmenü','home()','wide')+'</div></div>')}
+ function chapter(c){let a=coords[c].split(' '),m='',s='';for(let j=0;j<10;j++){let i=c*10+j,f='brief('+i+')',cl=i==save.open?'gold':'';m+=btn(j+1,f,'pin '+cl,i>save.open).replace('<button','<button style="left:'+a[2*j]+'%;top:'+a[2*j+1]+'%"');s+=btn((c===0&&save.leaves?.[i]?'◆ ':'')+label(i)+(forks[i]?' · '+regional[c]:'')+' '+('★'.repeat(save.stars[i]||0)),f,cl,i>save.open)}
+-page(c+2,'<div class="grid"><div class="map" style="background-image:url('+art[c+2]+')">'+m+'</div><div class="pane"><div class="tag">Kapitel '+(c+1)+'</div><h1>'+realms[c]+'</h1>'+(c===0?btn('Yaras Feldbuch · '+Object.keys(save.leaves||{}).length+'/10','ixGuide()','wide forestBtn'):'')+'<div class="list">'+s+'</div>'+btn('‹ Weltkarte','world()','wide')+'</div></div>')}
++page(c+2,'<div class="grid"><div class="map" style="background-image:url('+art[c+2]+')">'+m+'</div><div class="pane"><div class="tag">Kapitel '+(c+1)+'</div><h1>'+realms[c]+'</h1>'+(c===0?btn('Yaras Feldbuch · '+Object.keys(save.leaves||{}).length+'/10','ixGuide()','wide forestBtn'):c===1?btn('Nadirs Laternen · '+Object.keys(save.lights||{}).length+'/10','qBook()','wide'):'')+'<div class="list">'+s+'</div>'+btn('‹ Weltkarte','world()','wide')+'</div></div>')}
+ const tips=split('Zerstöre zuerst die drei Wurzeln. Tippe auf sie, um das Feuer zu bündeln.|Die Glyphe wechselt. Halte Kristall und Natur bereit. Andere Kräfte wirken zu 25 %.|Nur der echte Riese trägt eine Krone. Die Strömung kehrt sich um.|Sechs Spiralen münden im Sturm. Fünf Durchbrüche lösen einen Blitzschlag aus.|Schieße beim Tiefflug. Federn blockieren abwechselnd Podeste.|Zerstöre die drei Uhrwerke vor dem Zeitsprung. Trenne die Zwillinge durch Verlangsamung.|In Phase zwei wirken 15 Sekunden lang nur Kristalle.')
+-function mission(i){let c=Math.floor(i/10);popup(label(i),story[i]+'<br><br>'+(trials[i]?trials[i][1]+'<br><br>':'')+(i%10==9?bosses[c]+' · '+tips[c]:i%10==8?mages[c]+' Zauberer fordert dich zum Duell.':'Beschwöre auf den + Podesten Elementare. Die Schatten laufen vom violetten Portal zum blauen Kristall.')+(i<10?'<div class="rule">◇ Bonusziel · '+feats[i]+'</div>':'')+(save.run?'<br><small>Ein Start ersetzt die laufende Partie.</small>':''),btn('Zurück',dev?'enterDev('+c+')':g?.end?'world()':'dlg.close()')+btn(i%10==8?'Fraktion wählen':'Verteidigen',i%10==8?'duel('+i+')':'start('+i+')','gold'))}
++function mission(i){let c=Math.floor(i/10);popup(label(i),story[i]+'<br><br>'+(c===1?sandInfo[i-10][1]+'<div class="rule">☀ '+sandInfo[i-10][3]+'</div>':'')+(trials[i]?trials[i][1]+'<br><br>':'')+(i%10==9?bosses[c]+' · '+tips[c]:i%10==8?mages[c]+' Zauberer fordert dich zum Duell.':'Beschwöre auf den + Podesten Elementare. Die Schatten laufen vom violetten Portal zum blauen Kristall.')+(i<10?'<div class="rule">◇ Bonusziel · '+feats[i]+'</div>':'')+(save.run?'<br><small>Ein Start ersetzt die laufende Partie.</small>':''),btn('Zurück',dev?'enterDev('+c+')':g?.end?'world()':'dlg.close()')+btn(i%10==8?'Fraktion wählen':'Verteidigen',i%10==8?'duel('+i+')':'start('+i+')','gold'))}
+ function duel(i=-1){chosen=0;mode=0;page(1,'<div class="grid"><div id="arenaPreview" class="map"></div><div class="pane"><div class="tag">10 Runden · 20 Leben</div><h1>Duell gegen KI</h1><p>Baue auf der linken Lane. Rechts greifen deine Elementare an. Links kommen die des anderen Zauberers. Jede Entsendung erhöht dein Einkommen. In Runde 5 und 9 erhält das höchste Gebot den Grauen. Bei Gleichstand nach Runde 10 zählen Abschüsse, dann Mana.</p><p class="sub">Blitz › Wasser › Sand › Licht › Natur › Wind › Blitz<br>Konter ±30 % · Kristall bleibt neutral.</p><h3>Deine Fraktion</h3><div class="chips">'+el.map((e,k)=>btn(e+(!dev&&i>=0&&k>Math.floor(i/10)?' · nach Kapitel '+k:''),'chosen='+k+';mark(this)',k?'':'on',!dev&&i>=0&&k>Math.floor(i/10))).join('')+'</div><p>'+(i<0?'Arena und Gegner <select style="background:#173039" id="opp" onchange="arenaPreview(this.value-1)">'+mages.map((m,k)=>'<option value="'+(k+1)+'">'+courts[k]+' · '+m+'</option>').join('')+'</select>':mages[Math.floor(i/10)]+' Zauberer')+'</p>'+btn('Zurück',i<0?'home()':'chapter('+Math.floor(i/10)+')')+btn('Duell beginnen','start('+i+',true,chosen,'+(i<0?"Number($('#opp').value)":Math.floor(i/10)+1)+')','gold')+'</div></div>');arenaPreview(i<0?0:Math.floor(i/10))}
+ function arenaPreview(c){let a=$('#arenaPreview');a.style.backgroundImage='url('+art[17+10*c]+')';a.innerHTML='<div style="position:absolute;inset:auto 0 0;background:linear-gradient(transparent,#05131cf5);padding:50px 18px 16px;text-align:center"><div class="tag">'+realms[c]+'</div><h2>'+courts[c]+'</h2>'+perks[c]+'</div>'}
+ function mark(b){for(let x of b.parentNode.children)x.classList.toggle('on',x===b)}
+@@ -531,7 +531,7 @@
+ 0:[64,77,172,115,98,67,159,165,48,128,71,153,134,199,177,65],3:[56,44,143,69,55,105,148,132,55,166,139,180,51,220,160,222],
+ 10:[131,66,74,137,149,169,70,214],11:[92,68,143,136,68,165,129,193],13:[68,71,128,72,15,128,64,185,141,196,180,126],15:[53,56,87,108,51,189],20:[91,94,58,151,157,169],21:[62,70,69,95,126,144,158,166,154,200],30:[62,88,145,87,66,138,159,221],35:[33,79,171,80,135,136,56,170,31,215],49:[64,95,80,148,140,162,165,126],50:[67,62,120,62,66,131,169,142,82,187,130,206],54:[67,24,115,43,43,84,147,82,57,125,133,118,78,161,142,173,76,218],55:[66,113,134,113,62,182,133,182,49,221,144,221],60:[65,46,126,56,76,101,114,135,82,168,122,213],62:[49,38,130,50,73,102,134,142,68,164,132,213],69:[53,105,136,93,48,142,133,141,37,173,157,167,73,208,151,212]}
+ let samples=paths.flatMap(p=>Array.from({length:250},(_,j)=>pos(p,p.len*j/249)))
+-let fixed=spots[i]||[],candidates=[]
++let fixed=i>=10&&i<20?({11:[76,199,124,199,59,160,141,160,65,112,135,112,73,45,127,45],13:[75,204,123,204,42,171,161,169,44,106,155,106,70,34,132,34],16:[76,215,126,215,76,151,128,151,42,102,156,102,74,55,126,55],17:[70,213,130,213,34,171,166,171,55,121,145,121,62,55,138,55],19:[58,205,127,215,126,166,66,119,30,87,107,117,185,86,75,47]}[i]||[]):spots[i]||[],candidates=[]
+ function test(x,y,priority){
+ if(x<21||x>(D?178:379)||y<21||y>(D?440:479)||D&&Math.hypot(x-200,y-250)<46)return
+ let d=Infinity;for(let q of samples)d=Math.min(d,(x-q.x)**2+(y-q.y)**2)
+@@ -549,9 +549,9 @@
+ 
+ const names=['Kristallling|Splitterwächter|Klangkristall','Rankenwichtel|Dornenhirsch|Baumhüter','Sandskarabäus|Dünenfuchs|Sonnensphinx','Tropfenkobold|Wellenross|Tidenriese','Funkenimp|Sturmfalke|Donnerkoloss','Wolkenwicht|Sturmschwinge|Himmelsleviathan','Lichtmotte|Strahlenlöwe|Sonnenwächter'].map(split)
+ function side(D){return {mana:D?100:170,hp:20,income:20,bid:0,queue:[],sent:0,kills:0}}
+-function start(i,D=false,f=0,foe=0){let c=i<0?foe-1:Math.floor(i/10);let state={portVersion:12,hard:!!save.hard,i,c,D,f,foe,w:0,max:D?10:4+i%3,t:0,clock:30,active:false,sel:-1,kind:f,type:0,team:[side(D),side(D)],mon:[],shot:[],cd:0,nova:0,charge:0,id:0,focus:0,phase:0,grey:-1,ai:1,...terrain(i<0?10*c+8:i,D)};state.ixVersion=13;if(i>=0&&i<=9&&!D)state.max=i===0?5:sets[i].length;if(i===39)state.team[0].mana=240;mount(state)}
++function start(i,D=false,f=0,foe=0){let c=i<0?foe-1:Math.floor(i/10);let state={portVersion:12,hard:!!save.hard,i,c,D,f,foe,w:0,max:D?10:4+i%3,t:0,clock:30,active:false,sel:-1,kind:f,type:0,team:[side(D),side(D)],mon:[],shot:[],cd:0,nova:0,charge:0,id:0,focus:0,phase:0,grey:-1,ai:1,...terrain(i<0?10*c+8:i,D)};state.qVersion=14;state.score=0;state.traps=0;state.brokenSeals=0;state.sunReady=0;state.ixVersion=13;if(c===1&&!D){state.max=i===19?6:5;if(forks[i])state.trap=0}if(i>=0&&i<=9&&!D)state.max=i===0?5:sets[i].length;if(i===39)state.team[0].mana=240;mount(state)}
+ function mount(state){let i=state.i<0?10*state.c+8:state.i;page(i+9,'<div class="grid"><canvas width="1200" height="1500"></canvas><div class="pane"><div class="tag">'+(dev?'DEV · ':'')+(state.hard?'Meister · ':'')+(state.D?'Duell · '+mages[state.foe-1]+' Zauberer':realms[state.c])+'</div><h2>'+(state.D?(state.i<0?'':(state.c+1)+'-9 · ')+courts[state.c]:label(i))+'</h2><div class="stats" id="stats"></div><div id="panel"></div><div class="row">'+btn('Ⅱ Pause','pause()')+btn(speed+'×','speed=speed==1?2:speed==2?4:1;this.textContent=speed+String.fromCharCode(215)').replace('<button','<button id="pace"')+btn('Lane','g.guide=!g.guide;this.classList.toggle(\'on\',g.guide)')+btn('Hilfe','help()')+(dev?btn('DEV','cheats()','dev'):'')+'</div></div></div>'.replace('speed+"×"',"speed+'×'"))
+-g=state;layer=null;if(forks[g.i]&&!g.paths[0].legs){start(g.i);return}if(g.i===0&&g.portVersion!==12){start(0);return}if(!g.c&&g.ixVersion!==13){start(g.i,g.D,g.f,g.foe);return}if(g.c&&typeof document.createElement==='function'){let board=document.createElement('canvas');board.width=1200;board.height=1500;layer=relief(board)}ctx=$('canvas').getContext('2d');ctx.scale(3,3);$('canvas').style.backgroundImage='url('+art[i+9]+')';$('canvas').onclick=e=>{let b=e.target.getBoundingClientRect(),v={x:400*(e.clientX-b.left)/b.width,y:500*(e.clientY-b.top)/b.height},p=g.pads.find(p=>!p.s&&dist(v,p)<31);if(p)g.sel=g.pads.indexOf(p);else{let m=g.mon.find(m=>dist(m,v)<24);if(m&&forest())say((m.boss?bosses[0]:m.obj?'Schattenwurzel':m.elite?elite[g.i]:ixNames[m.kind]||'Rankenwicht')+' · '+Math.ceil(m.hp)+' LP');if(m&&(g.D||g.i===0))say((g.D?duelName(m):m.captain?'Gezeitenpanzer':m.tank?'Panzerkrabbe':m.fast?'Nachtflügel':'Strandwicht')+' · '+Math.ceil(m.hp)+' LP');g.focus=m&&!m.s?m.id:0;g.sel=-1}ui()};ui();checkpoint()}
++g=state;layer=null;if(g.c===1&&!g.qVersion){start(g.i,g.D,g.f,g.foe);return}if(forks[g.i]&&!g.paths[0].legs){start(g.i);return}if(g.i===0&&g.portVersion!==12){start(0);return}if(!g.c&&g.ixVersion!==13){start(g.i,g.D,g.f,g.foe);return}if(g.c>1&&typeof document.createElement==='function'){let board=document.createElement('canvas');board.width=1200;board.height=1500;layer=relief(board)}ctx=$('canvas').getContext('2d');ctx.scale(3,3);$('canvas').style.backgroundImage='url('+art[i+9]+')';$('canvas').onclick=e=>{let b=e.target.getBoundingClientRect(),v={x:400*(e.clientX-b.left)/b.width,y:500*(e.clientY-b.top)/b.height},p=g.pads.find(p=>!p.s&&dist(v,p)<31);if(p)g.sel=g.pads.indexOf(p);else{let m=g.mon.find(m=>dist(m,v)<24);if(m&&forest())say((m.boss?bosses[0]:m.obj?'Schattenwurzel':m.elite?elite[g.i]:ixNames[m.kind]||'Rankenwicht')+' · '+Math.ceil(m.hp)+' LP');if(m&&g.c===1&&!g.D)say((m.boss?bosses[1]:qNames[m.q]||'Schatten')+' · '+Math.ceil(m.hp)+' LP');if(m&&(g.D||g.i===0))say((g.D?duelName(m):m.captain?'Gezeitenpanzer':m.tank?'Panzerkrabbe':m.fast?'Nachtflügel':'Strandwicht')+' · '+Math.ceil(m.hp)+' LP');g.focus=m&&!m.s?m.id:0;g.sel=-1}ui()};ui();checkpoint()}
+ function checkpoint(){if(g&&!g.end){save.run=g;persist()}}
+ function resume(){if(save.run)mount(save.run);else brief(save.open)}
+ function pause(){if(!g||g.end)return;checkpoint();popup('Pause',dev?'DEV · Diese Testpartie verändert deine Kampagne nicht.':'Dein Spielstand bleibt beim Verlassen erhalten.',(dev?btn('DEV','cheats()','dev'):'')+btn('Weiter','dlg.close()','gold')+btn('Neu starten','retry()')+btn('Hauptmenü','home()'))}
+@@ -583,7 +583,7 @@
+ if(D)s+='<div class="rule">'+perks[g.c]+' · '+(g.active?(g.pulse?'aktiviert':Math.ceil(5-g.clock)+' s'):'nach 5 s')+'</div>'
+ if(D&&!g.active)s+='<small>Gesendet '+a.sent+'/5 · Einkommen +'+a.income+' ◆</small>'+'<div class="row">'+btn(names[g.f][0]+' · 15','send(0,true)','',a.mana<15||a.sent>=5)+btn(names[g.f][2]+' · 25','send(0,false)','',a.mana<25||a.sent>=5)+(auction()?btn('Gebot +10 · '+a.bid,'bid()','',a.mana<a.bid+10):'')+'</div>'
+ if(!g.active&&!g.D&&g.i%10===9&&g.w===g.max-1)s+='<div class="rule">Bosswelle · '+tips[g.c]+' Halte 20 Mana pro Phasenwechsel bereit.</div>'
+-if(forks[g.i])s+=p?btn('Zum Wellenplan','g.sel=-1;ui()','wide'):crossingPanel();if(forest())s=ixPanel()+(ixPending()&&!p?'':s)
++if(forks[g.i])s+=p?btn('Zum Wellenplan','g.sel=-1;ui()','wide'):crossingPanel();if(g.c===1&&(!p||g.active||(!g.D&&g.w===2&&!g.deal)))s+=qPanel();if(forest())s=ixPanel()+(ixPending()&&!p?'':s)
+ if(g.i===0){s=harborPanel()+(g.w===2&&!g.favor&&!p?'':s);if(g.w===2&&!g.active&&!g.favor)s+='<div class="tamo">'+bust(10)+'<small><b>Tamo</b>　Mein Netz bremst sie am Kai. Oder soll ich dir Mana bringen?</small></div><div class="row">'+btn('Fangnetz','favor(true)')+btn('+65 Mana','favor(false)')+'</div>';if(g.favor==='net')s+='<small>Fangnetz am Steg aktiv</small>'}
+ if(g.D&&!g.c&&!g.active)s+='<small>Runden 3, 6 und 9 · Ein Champion führt jeden Trupp an. In Runde 5 und 9 bietet ihr um den Grauen.</small>'
+ if(g.active)s+='<div class="row">'+btn((g.f?el[g.f]+'regen':'Splitterregen')+(g.cd>0?' '+Math.ceil(g.cd)+' s':''),'spell(false)','',g.cd>0)+btn(el[g.f]+'nova '+g.charge+'%','spell(true)','',g.charge<100)+'</div>'
+@@ -596,22 +596,22 @@
+ else if(pads.length&&cost(pads[0])<=a.mana-a.bid)buy(pads[0],g.foe%7,count(1)%3)}
+ function wave(){if(g.active||g.end)return;if(ixPending()){say('Wähle deine Hilfe.');return}if(g.i===0&&g.w===2&&!g.favor){say('Wähle Tamos Hilfe.');return}if(g.D){for(let j=0;j<10;j++)ai()
+ if(auction()){let [a,b]=g.team;a.bid=Math.min(a.bid,a.mana);g.grey=a.bid===b.bid?-1:a.bid>b.bid?0:1;if(g.grey>=0)g.team[g.grey].mana-=g.team[g.grey].bid;say('Gebote '+a.bid+' / '+b.bid+' · '+['Gleichstand','Du gewinnst','KI gewinnt'][g.grey+1]);a.bid=b.bid=0}else g.grey=-1}
+-g.w++;g.active=true;g.clock=0;if(forks[g.i])g.hot=routeForecast();g.pulse=false;g.cast=false;g.doubleCast=false;g.spawn=0;g.next=0;g.sel=-1;g.amount=g.D?6+g.w:5+2*g.w+Math.floor(g.c/2);if(g.i===0)g.amount=manifest[g.w-1].length;
++if(g.c===1){if(!g.D&&g.w===2&&!g.deal)qGift(2);g.sunReady=g.sunEnd=0;if(g.trap!=null)g.traps|=1<<g.trap}g.w++;g.active=true;g.clock=0;if(forks[g.i])g.hot=routeForecast();g.pulse=false;g.cast=false;g.doubleCast=false;g.spawn=0;g.next=0;g.sel=-1;g.amount=g.D?6+g.w:5+2*g.w+Math.floor(g.c/2);if(g.i===0)g.amount=manifest[g.w-1].length;
+ if(forest()){g.amount=sets[g.i][g.w-1].length;g.skillReady=g.skillEnd=0}
+-ixDuel();if(!g.D&&g.i%10==9&&g.w==g.max)boss();ui();checkpoint()}
++ixDuel();if(g.c===1&&g.D&&[3,6,9].includes(g.w))enemy(0,{tank:true,fast:false,ward:g.t+5.25,hp:62+g.w*22,speed:29,champion:true});if(!g.D&&g.i%10==9&&g.w==g.max)boss();ui();checkpoint()}
+ function enemy(s=0,opt={}){let n=g.spawn,fast=n%5==3,tank=n%6==5,hp=(g.D?22+g.w*11+g.w*g.w*.69:27+g.c*10+g.i%10*2+g.w*12+g.c*g.w*2.15)*(tank?1.75:fast?.78:1),lane=g.D?s:forks[g.i]?planned(n,g.w):n%g.paths.length
+ let m={id:++g.id,s,lane,d:0,hp,speed:(fast?55:tank?23:34)+(g.D?g.w*.8:g.c),fast,tank,k:g.D?(s?g.f:g.foe%7):1+((g.c+n)%6),...opt};if(g.D)m.speed*=g.paths[lane].len/465;else if(!m.boss&&!m.obj&&!m.fake&&!m.twin)m.speed*=Math.min(1.3,Math.max(.5,g.paths[lane].len/490));if(g.hard&&(!g.D||!s))m.hp*=m.boss?1.18:1.24;m.max=m.hp;Object.assign(m,pos(g.paths[m.lane],m.d));g.mon.push(m);return m}
+-function boss(){if(g.i===9)return ixBoss();g.phase=1;g.leaks=0;g.event=7;g.mirror=0;let h=1430+g.c*398;enemy(0,{boss:true,hp:h,speed:g.paths[0].len/(g.c===6?60:48),k:0})
++function boss(){if(g.i===9)return ixBoss();g.phase=1;g.leaks=0;g.event=7;g.mirror=0;let h=1430+g.c*398;enemy(0,{boss:true,hp:h,speed:g.paths[0].len/(g.c===6||g.c===1?60:48),k:0})
+ if([0,5].includes(g.c))for(let j=0;j<3;j++){enemy(0,{obj:true,d:g.paths[0].len*(.2+.29*j),speed:0,hp:95+g.c*18});if(!g.c){let p=g.pads.find(p=>!p.u&&!p.lock);if(p)p.lock=g.t+90}}
+ if(g.c==2)for(let j of [1,2])enemy(0,{fake:true,hp:90,d:j*42,speed:9})}
+ function warning(){return [g.mon.some(m=>m.obj)?'Wurzeln zuerst zerstören!':'Riss beschleunigt', 'Glyphe · '+el[Math.floor(g.clock/6)%2],g.clock%10>8?'Strudel!':'Achte auf die Krone',g.leaks+' / 5 Ladungen',low()?'Tiefflug!':'Außer Reichweite',g.mon.some(m=>m.obj)?'Uhrwerke zerstören':'Zeitsprung gebannt',g.silence>g.t?'Nur Kristall!':'Ritter im Anmarsch'][g.c]}
+ function low(){return g.clock%7<(g.phase==3?3:4.7)}
+ function strike(m,d,k){if(m.hp<=0)return
+-if(forks[g.i]&&g.c===6&&k&&leg(m)?.ch===g.hot)d*=.5;if(m.ward>g.t)d*=.5
++if(forks[g.i]&&g.c===6&&k&&leg(m)?.ch===g.hot)d*=.5;if(g.c===1){if(m.shell>0){m.shell--;d*=.45}if(m.q==='m')d*=.25;if(m.q==='w'&&g.i===14&&qOn())d*=2;if(g.D&&qOn()&&!m.s)d*=1.35}if(m.ward>g.t)d*=.5
+ if(g.silence>g.t&&k)return
+-if(m.boss){if(!g.c&&g.mon.some(m=>m.obj)||g.c==4&&!low())return;if(g.c==1&&k!=Math.floor(g.clock/6)%2)d*=.25;if(g.c==4&&g.phase==3)d*=2}
++if(m.boss){if(!g.c&&g.mon.some(m=>m.obj)||g.c==4&&!low())return;if(g.c==1&&!qOn()&&k!=Math.floor(g.clock/6)%2)d*=.25;if(g.c==4&&g.phase==3)d*=2}
+ let beats=[0,5,6,2,3,4,1];if(k&&m.k&&!(g.phase&&g.c==6))d*=beats[k]==m.k?1.3:beats[m.k]==k?.7:1
+-if(m.kind==='v'&&mist(m))d*=.25;if(m.armor)d=Math.max(d*.4,d-m.armor);m.hp-=d;m.flash=g.t+.09}
++if(m.kind==='v'&&mist(m))d*=.25;if(m.armor)d=Math.max(d*.4,d-m.armor);m.hp-=d;if(m.boss&&g.c===1&&g.jumpAt>g.t)m.hp=Math.max(m.hp,g.phase===2?m.max*.335:1);if(m.boss&&g.c===1&&g.phase<3)m.hp=Math.max(m.hp,m.max*(g.phase===1?.655:.325));m.flash=g.t+.09}
+ function spell(n){if(!g.active||(n?g.charge<100:g.cd>0))return;if(n){g.charge=0;g.novaUsed=true}else g.cd=g.i===7&&g.gift===2?9:17
+ for(let m of g.mon)if(!m.s){strike(m,(g.D?(n?195:68):(n?128:48))+g.c*8,g.f);m.slow=g.t+(n?3:1);g.shot.push({x:m.x-25,y:m.y-95,b:m.x,e:m.y,col:colors[g.f],life:.32})}ping(980);ui()}
+ function fire(p,dt){let u=p.u;if(!u||p.lock>g.t||g.D&&g.grey==1-p.s&&g.clock<4)return
+@@ -626,17 +626,17 @@
+ for(let a of g.mon)if(a!=m&&a.s==m.s&&(u.t==2||k==2)&&dist(a,m)<53)strike(a,d*.54,k)
+ if(targets[1]&&(k==4||u.b===1))strike(targets[1],d*.77,k)
+ g.shot.push({arc:true,x:p.x,y:p.y,b:m.x,e:m.y,col:colors[k],life:.17})}
+-function unseal(){let a=g.team[0];if(g.curse>g.t&&a.mana>=20){a.mana-=20;g.curse=0;g.charge=Math.min(100,g.charge+20);ping(900);ui()}}
++function unseal(){let a=g.team[0];if(g.curse>g.t&&a.mana>=20){a.mana-=20;if(g.c===1)g.brokenSeals++;g.curse=0;g.charge=Math.min(100,g.charge+20);ping(900);ui()}}
+ function bossStep(dt){let b=g.mon.find(m=>m.boss&&m.hp>0);if(!b)return
+ let c=g.c,phase=b.hp/b.max<.33?3:b.hp/b.max<.66?2:1,units=g.pads.filter(p=>p.u).sort((a,b)=>power(b.u)-power(a.u))
+-if(g.curse&&g.curse<=g.t){g.cursed=true;g.curse=0;b.hp=Math.min(b.max,b.hp+b.max*.055);if(units[0])units[0].lock=g.t+2;say('Siegel ausgelöst · Heilung und Betäubung')}
++if(c===1)qBossTick(b,phase);if(g.curse&&g.curse<=g.t){g.cursed=true;g.curse=0;b.hp=Math.min(b.max,b.hp+b.max*.055);if(units[0])units[0].lock=g.t+2;say('Siegel ausgelöst · Heilung und Betäubung')}
+ if(phase>g.phase){g.phase=phase;g.curse=g.t+(g.hard?4:6);speed=1;if($('#pace'))$('#pace').textContent='1×';if(g.hard)enemy(0,{tank:true,hp:110+g.c*13,d:b.d*.65,speed:30});say('Phase '+phase+' · '+warning());if(c==6&&phase==2)g.silence=g.t+15
+-if(c==1)b.d=phase==2?g.paths[0].len*.49:g.paths[0].len*.23
++
+ if(c==5&&phase==3)enemy(0,{twin:true,d:b.d,hp:b.hp*.65,speed:b.speed*1.6})
+-if([0,1].includes(c))for(let j=0;j<4;j++)enemy(0,{d:j*17,speed:45,hp:64})}
++if(c===0)for(let j=0;j<4;j++)enemy(0,{d:j*17,speed:45,hp:64})}
+ if(c==5){let t=g.mon.find(m=>m.twin);if(t&&dist(b,t)<45){t.hp=Math.min(t.max,t.hp+dt*14);b.hp=Math.min(b.max,b.hp+dt*14)}
+ if(g.clock>=30&&!g.reset&&g.mon.some(m=>m.obj)){g.reset=true;for(let m of g.mon)if(!m.obj)m.d*=.5;for(let p of units)p.u.l=Math.max(1,p.u.l-1);say('Zeitsprung!')}}
+-if(g.clock>=g.event){g.event+=6
++if(g.clock>=g.event){g.event+=6;if(c===1)for(let j=0;j<3;j++)enemy(0,{q:'s',hp:58,d:j*16,speed:48,shell:1})
+ if(c==0){ixSpawn('s');if(phase>1){let p=units.find(p=>!p.rootId&&p.lock<=g.t);if(p&&!(g.skillEnd>g.t))p.lock=g.t+3}if(phase===3)ixSpawn('f')}
+ if(c==2){let f=g.mon.find(m=>m.fake);if(f)[f.d,b.d]=[b.d,f.d];else enemy(0,{fake:true,hp:80,d:30})}
+ if(c==4||c==6||c==5){let p=units[Math.floor(g.clock/6)%units.length];if(c==5)p=units[0];if(p){p.lock=g.t+(c==5?3:2);if(c==5)enemy(0,{hp:power(p.u)*4,k:p.u.k,speed:32})}
+@@ -647,8 +647,8 @@
+ g.cd=Math.max(0,g.cd-dt);g.clock+=dt
+ if(g.D&&g.w==10&&g.spawn==0){for(let side of [0,1])enemy(side,{hp:640,speed:24,tank:true})}
+ if(g.clock>=g.next&&g.spawn<g.amount+(g.D?Math.max(...g.team.map(a=>a.sent)):0)){
+-g.next+=g.D?.82:forest()?[0,.81,.9,.61,.8,.69,.79,.72,0,.8][g.i]:.94
+-if(g.i===0)harborSpawn();else if(forest())ixSpawn();else if(!g.D)enemy()
++g.next+=g.D?.82:g.c===1?[.91,.73,.75,.68,.84,.72,.68,.71,0,.79][g.i-10]*(g.hard?.86:1):forest()?[0,.81,.9,.61,.8,.69,.79,.72,0,.8][g.i]:.94
++if(g.i===0)harborSpawn();else if(forest())ixSpawn();else if(!g.D&&g.c===1)qSpawn();else if(!g.D)enemy()
+ else for(let s=0;s<2;s++){
+ let fast=g.team[1-s].queue[g.spawn-g.amount]
+ if(g.spawn<g.amount)enemy(s)
+@@ -666,14 +666,14 @@
+ for(let m of g.mon){duelEffect(m);let v=m.slow>g.t?m.boss?.8:m.factor??.5:1
+ if(g.phase){if(!g.c&&!m.boss)v*=1.24;if(!g.c&&g.phase===3&&m.boss)v*=1.45;if(g.c==2&&g.clock%10>8||g.c==3&&g.phase==3&&g.clock%6>5)v*=-1
+ if(g.phase==3&&(g.c==3||g.c==6))v*=1.5}
+-if(forks[g.i])v=branchVelocity(m,v);if(forest())v*=ixMove(m,dt);if(g.i===0&&g.favor==='net'&&m.y>350&&m.y<395)v*=.36
++if(forks[g.i])v=branchVelocity(m,v);if(g.c===1&&!g.D)v*=qMove(m,dt);if(forest())v*=ixMove(m,dt);if(g.i===0&&g.favor==='net'&&m.y>350&&m.y<395)v*=.36
+ if(m.captain&&!m.split&&m.hp>0&&m.hp<m.max*.5){m.split=true;for(let j of [0,1])enemy(0,{fast:true,tank:false,hp:58,speed:52,d:Math.max(0,m.d-30*j)});say('Der Panzer bricht · Zwei Nachtflügel!')}
+ m.d=Math.max(0,m.d+dt*m.speed*v);let route=g.paths[m.lane];Object.assign(m,pos(route,m.d))
+ if(m.d>=route.len){m.leak=true;m.hp=0;if(!g.god||m.s)g.team[m.s].hp-=m.boss||m.twin||m.captain?20:m.tank?2:1
+ if(g.c==3&&g.phase&&++g.leaks==5){g.leaks=0;let p=g.pads.filter(p=>p.u).sort((a,b)=>b.u.l-a.u.l)[0];if(p)p.lock=g.t+4}}}
+ for(let p of g.pads)fire(p,dt)
+ for(let m of [...g.mon])if(m.hp<=0&&!m.leak){let a=g.team[m.s];a.kills++;if(!g.D)a.mana+=m.tank?10:6;if(!m.s)g.charge=Math.min(100,g.charge+6)
+-if(m.kind==='a'&&!m.armor)g.broken=(g.broken||0)+1
++if(g.c===1&&!g.D)qDeath(m);if(m.kind==='a'&&!m.armor)g.broken=(g.broken||0)+1
+ if(m.kind==='b'&&g.i===6&&g.skillEnd>g.t)g.prevented=(g.prevented||0)+1
+ if(m.kind==='b'&&!(g.i===6&&g.skillEnd>g.t))for(let j of [15,34])ixSpawn('l',Math.max(0,m.d-j))
+ if(m.fake)enemy(0,{hp:48,d:m.d,speed:44});if(m.boss)ping(920);if(m.obj&&!g.c){let p=g.pads[m.slot];if(p){p.lock=0;delete p.rootId}}}
+@@ -686,13 +686,13 @@
+ for(let t of g.team){t.mana+=g.D?t.income+Math.min(10,Math.floor(t.mana*.1))+Math.max(0,20-t.hp):55+g.w*7;t.sent=0;t.queue=[]}
+ g.cd=0;ping(780);ui();checkpoint()}}
+ function finish(win){if(typeof waves!=='undefined')waves.pause();if(typeof jungle!=='undefined'){battle.pause();jungle.pause()}if(g.end)return;g.end=true;delete save.run;let i=g.i,a=g.team[0],n=a.hp==20?3:a.hp>=10?2:1
+-if(win&&i>=0){if(feat()){save.leaves??={};save.leaves[i]=true}save.stars[i]=Math.max(n,save.stars[i]||0);save.open=Math.max(save.open,Math.min(69,i+1))}
++if(win&&i>=0){if(g.c===1&&qWon()){save.lights??={};save.lights[i-10]=true}if(feat()){save.leaves??={};save.leaves[i]=true}save.stars[i]=Math.max(n,save.stars[i]||0);save.open=Math.max(save.open,Math.min(69,i+1))}
+ persist();ping(win?870:124);
+-if(win&&i>=0&&(i<9||i%10===9))return conversation(i,true)
++if(win&&i>=0&&(i<19||i%10===9))return conversation(i,true)
+ results(win)}
+ function results(win){let i=g.i,a=g.team[0],n=a.hp==20?3:a.hp>=10?2:1,txt=win?'★'.repeat(n||0)+' · '+a.hp+' Leben · '+a.kills+' besiegt':'Die Schatten haben deine Verteidigung durchbrochen.'
+ if(g.D)txt='Du '+a.hp+' ♥ / '+a.kills+' Abschüsse · KI '+g.team[1].hp+' ♥ / '+g.team[1].kills+' Abschüsse'
+-if(win&&feat())txt+='<div class="rule">◆ Smaragdblatt · '+feats[i]+'</div>';if(win&&i==69)return popup('Das Herz von Amedina','Der Ritter öffnet die Hand. Welchen Pakt schließt du mit dem Grauen?',btn('Die Kräfte vereinen','ending(1)')+btn('Den Hüter befreien','ending(2)'))
++if(win&&g.c===1&&i>=0&&qWon())txt+='<div class="rule">☀ Laterne entzündet · '+sandInfo[i-10][3]+'</div>';if(win&&feat())txt+='<div class="rule">◆ Smaragdblatt · '+feats[i]+'</div>';if(win&&i==69)return popup('Das Herz von Amedina','Der Ritter öffnet die Hand. Welchen Pakt schließt du mit dem Grauen?',btn('Die Kräfte vereinen','ending(1)')+btn('Den Hüter befreien','ending(2)'))
+ if(win&&i>=0&&i%10==9)txt+='<br>'+el[g.c+1]+' freigeschaltet. '+realms[g.c+1]+' wartet.'
+ popup(win?'Sieg':'Niederlage',txt,(win&&i>=0?btn('Weiter','brief('+(i+1)+')','gold'):btn('Erneut','retry()','gold'))+btn(dev?'DEV':i<0?'Hauptmenü':'Weltkarte',dev?'enterDev('+g.c+')':i<0?'home()':'world()'))}
+ function ending(n){save.ending=n;persist();popup('Amedina',n==1?'Zwischen den sechs Farben bleibt eine feine graue Linie. Zum ersten Mal schlägt das Herz, ohne zu brechen.':'Der Ritter legt sein Schwert nieder. Hinter dem offenen Tor wächst der erste grüne Zweig.',btn('Weltkarte','world()'))}
+@@ -741,7 +741,7 @@
+ for(let j=0;j<8;j++){ctx.rotate(Math.PI/4);rect(-1,-r,2,4,col)}
+ ctx.restore()
+ if(p===sel){aura(x,y,38,'#fbd678');circle(x,y,25+1.5*Math.sin(g.t*4),'#fff4c2',2)}
+-if(u&&g.i===0&&!u.k){guardian(p);return}
++if(u&&(g.i===0||g.c===1)&&!u.k){guardian(p);return}
+ if(!u){if(s)seal(x,y+3,4,col);else{rect(x-6,y+2,12,2,col);rect(x-1,y-3,2,12,col)}}
+ else{let z=y-7+Math.sin(g.t*3+x)*1.5; aura(x,z,27,col);if(!cameo(g.D&&s&&g.foe===7?[atlas[7],502,314,178]:portrait(u.k,u.t),x,z,16))sprite(x,z,u.t,col,3,x)
+ circle(x,z,17,'#12120e',3);circle(x,z,17,col,1.4)
+@@ -761,7 +761,7 @@
+ for(let k=0;k<3;k++){let t=g.t*2+k*2.094;h.beginPath();h.arc(a.x,a.y,11,t,t+1.7);h.lineWidth=2.6;h.strokeStyle=g.D?colors[j?g.f:g.foe%7]:'#ee93ff';h.stroke()}
+ if(!j||g.D||g.i===27){aura(b.x,b.y,29,col);circle(b.x,b.y,14,'#112435');circle(b.x,b.y,14,col,1.5);seal(b.x,b.y,8,g.D?col:'#77ecff')}}
+ function draw(){let h=ctx;h.clearRect(0,0,400,500);rect(0,0,400,500,g.D?'#08102140':'#08121d20')
+-if(g.i===0)skyport();else if(!g.c)ixWeather();if(layer)h.drawImage(layer,0,0,400,500);h.lineCap='round';g.paths.forEach(trail);if(forks[g.i])junctions();atmosphere()
++if(g.i===0)skyport();else if(!g.c)ixWeather();if(layer)h.drawImage(layer,0,0,400,500);h.lineCap='round';g.paths.forEach(trail);if(forks[g.i])junctions();atmosphere();if(g.c===1)qSky()
+ for(let j=0;j<26;j++){let x=(j*127+Math.sin(j+g.t)*5)%400,y=(j*281+500-g.t*6%500)%500;circle(x,y,1+Math.sin(j+g.t*2)*.6,'#ffe9b680')}
+ if(g.D){let x=200,y=g.c===0?239:250,col=colors[g.foe%7];aura(x,y,33,col)
+ h.save();h.translate(x,y);h.rotate(g.t*.5);for(let i=0;i<8;i++){h.rotate(.7854);seal(0,-22,2.4,col)}h.restore();circle(x,y,16,'#071c2a');circle(x,y,16,col,1.4);seal(x,y,9,col)}
+@@ -769,16 +769,16 @@
+ for(let p of g.pads)podium(p,sel)
+ 
+ for(let m of g.mon){let {x,y}=m,z=m.boss||m.fake?6:m.tank||m.obj?4:3
+-if(g.phase&&g.c==1&&g.clock%9>7&&y>240&&y<350&&!m.boss)continue
++if(qStorm()&&y>240&&y<350&&!m.boss)continue
+ if(forest()){ixCreature(m);continue}if(g.i===0){creature(m);if(m.id===g.focus)circle(x,y,21,'#ffe273',1.5);continue}
+ circle(x,y+6,z*3.5,'#0b0c1b88');if(m.id==g.focus)circle(x,y,z*4.5,'#fff291',2)
+ if(m.boss&&g.c==4&&!low())y-=20
+-if(g.D){if(g.c===0&&!m.s)ixCourt(m);else if(!g.c&&!g.f){guardian({x,y:y+9,walking:true,u:{l:1,t:m.tank?2:m.fast?0:1}})}else unitFace(m,x,y);if(m.champion&&m.s)circle(x,y,18,'#ffda79',2);if(m.ward>g.t)circle(x,y,18,'#fff6b8',1.8)}else if(m.boss&&g.c===0&&atlas[5]?.naturalWidth){let pic=atlas[5],sx=Math.floor(g.t*4)%4*225;ctx.save();ctx.globalCompositeOperation="screen";ctx.drawImage(pic,sx,50,225,330,x-32,y-53,64,92);ctx.restore()}else if(!m.obj&&!m.boss&&!m.fake&&cameo([atlas[3],...(m.tank?[178,343,236]:m.fast?[375,502,169]:[297,727,145])],x,y,z*3.6)){circle(x,y,z*3.6,m.flash>g.t?'#ffffff':m.fast?'#ff8b67':'#b766e7',1.5)}else sprite(x,y,m.boss||m.fake?4:3,m.flash>g.t?'white':m.boss||m.fake?colors[(g.c+1)%7]:m.obj?'#ffe163':m.fast?'#ff6469':'#dc8bff',z,m.id)
++if(g.c===1&&!g.D){qFigure(m,x,y);continue}if(g.D){if(g.c===0&&!m.s)ixCourt(m);else if(!g.c&&!g.f){guardian({x,y:y+9,walking:true,u:{l:1,t:m.tank?2:m.fast?0:1}})}else unitFace(m,x,y);if(m.champion&&m.s)circle(x,y,18,'#ffda79',2);if(m.ward>g.t)circle(x,y,18,'#fff6b8',1.8)}else if(m.boss&&g.c===0&&atlas[5]?.naturalWidth){let pic=atlas[5],sx=Math.floor(g.t*4)%4*225;ctx.save();ctx.globalCompositeOperation="screen";ctx.drawImage(pic,sx,50,225,330,x-32,y-53,64,92);ctx.restore()}else if(!m.obj&&!m.boss&&!m.fake&&cameo([atlas[3],...(m.tank?[178,343,236]:m.fast?[375,502,169]:[297,727,145])],x,y,z*3.6)){circle(x,y,z*3.6,m.flash>g.t?'#ffffff':m.fast?'#ff8b67':'#b766e7',1.5)}else sprite(x,y,m.boss||m.fake?4:3,m.flash>g.t?'white':m.boss||m.fake?colors[(g.c+1)%7]:m.obj?'#ffe163':m.fast?'#ff6469':'#dc8bff',z,m.id)
+ if(m.obj)textAt(g.c?'◷':'♧',x,y)
+ if(m.boss)textAt('♛',x,y-37,'#ffd77c',21)
+ rect(x-3*z,y-4*z-3,6*z,4,'#291729');rect(x-3*z,y-4*z-3,6*z*m.hp/m.max,3,'#ff697d')}
+ for(let q of g.shot){if(!g.c&&q.arc&&!g.D){harborBolt(q);continue}line(q,{x:q.b,y:q.e},q.col+'65',5);line(q,{x:q.b,y:q.e},'#fffde1',1);aura(q.b,q.e,18,q.col);circle(q.b,q.e,4+q.life*18,q.col,1)}
+-if(g.phase&&g.c==1&&g.clock%9>7){for(let i=0;i<35;i++)rect((i*73+g.t*120)%480-80,240+i*3,96,4,'#e3b57199')}
++if(qStorm()){for(let i=0;i<35;i++)rect((i*73+g.t*120)%480-80,240+i*3,96,4,'#e3b57199')}
+ if(g.phase){let b=g.mon.find(m=>m.boss);rect(0,0,400,30,'#09101ee3');textAt('Phase '+g.phase+'   ·   '+warning(),200,14);if(b)rect(0,27,400*b.hp/b.max,3,'#fd7787')}
+ if(g.D){for(let j of [0,1]){let x=j?301:99;rect(x-77,467,154,29,'#071625ef');rect(x-77,467,154,2,j?'#f68c74':'#82edff');textAt((j?'KI':'DU')+'   ♥ '+g.team[j].hp+'   ◆ '+g.team[j].mana,x,482,'#fff2cf',14)}}}
+ let last=0,refresh=0,stored=0
+@@ -787,6 +787,133 @@
+ dlg.oncancel=e=>{if(scene){e.preventDefault();exitScene();return}if(g?.end){e.preventDefault();world()}}
+ document.onkeydown=e=>{if(scene&&e.key==='ArrowRight'){e.preventDefault();speak(1);return}if(scene&&scene.n&&e.key==='ArrowLeft'){e.preventDefault();speak(-1);return}if(!g||dlg.open||g.end)return;if(e.key=='Escape')pause();if(e.code=='Space'&&e.target.tagName!='BUTTON'&&!g.active&&(g.D||count(0))){e.preventDefault();wave()}}
+ if(document.head){let css=document.createElement('style');css.textContent='.villager{background-image:url('+art[89]+')}';document.head.appendChild(css)}
++Object.assign(forks,{
++11:'100 236 100 203|100 188;85 163 50 141 37 121 44 97 82 71/116 163 151 141 163 121 156 97 118 71;100 54|100 31',
++13:'99 236 99 211|99 193;86 175 40 146 16 127 17 100 36 78 87 49/113 175 158 146 183 127 182 100 162 78 113 49;101 34|105 15',
++16:'102 236 102 221|102 204;84 194 43 178 50 136 10 111 15 84 54 62 41 39 61 30/102 162 102 99 102 48/119 194 170 178 149 137 192 110 190 84 152 62 166 39 147 30;102 24|102 12',
++17:'100 237|100 215;84 187 26 138 24 113 40 96 83 77/116 187 174 138 176 113 160 96 117 77;100 62|100 51'})
++Object.assign(routes,{
++10:[105,13,105,38,132,55,131,70,113,80,67,95,58,115,78,127,123,139,133,156,125,176,87,193,85,211,99,235],
++12:[107,20,107,33,125,53,117,72,72,88,61,107,81,124,122,142,135,166,122,183,91,201,88,234],
++14:[83,25,130,43,133,59,114,70,63,82,48,98,63,116,122,128,135,147,122,170,84,188,79,207,90,236],
++15:[100,15,96,34,55,44,40,61,56,75,119,78,129,94,115,107,51,118,29,133,32,151,97,167,105,186,88,210,91,236],
++19:[101,32,101,49,114,58,155,66,163,78,149,91,121,96,59,98,32,110,30,123,51,137,123,144,157,154,163,171,143,190,103,206,93,222,93,237]})
++ixRoutes[18]=[[117,68,124,105,89,181,137,265,90,367,110,437,110,470],[56,81,163,123,44,172,174,207,73,262,165,326,45,375,164,421]]
++const sandScenes=[
++[13,'Der grüne Zweig in deiner Tasche hat mich gebissen.','Er hat dich vor dem Brunnen zurückgezogen. Sieh mal hinein.','Kein Wasser. Nur Sterne, und das am helllichten Tag. Schnell, hilf mir, den Brunnen zu schließen!'],
++[13,'In Qamis zünden wir mittags die Laternen an. Jede Familie zählt ihre Schatten.','Wie viele fehlen?','Siebzehn. Meine Tochter zählt seit einer Stunde neu. Sie hofft, sie hat sich vertan.'],
++[13,'Hör mal. Diesen Sand habe ich aus siebzehn leeren Schuhpaaren geschüttelt.','Er singt ja. Wie der Wind am Hafen von Veluna.','Nimm das Glas. Wenn es verstummt, sind die Schatten ganz nah.'],
++[14,'Zwei Sonnen im Wasser. Welche würdest du löschen?','Ich werfe einen Stein hinein. Die echte steht auch dann noch am Himmel.','Gut. Jetzt such den Schatten, der sich mit den Wellen bewegt. Er trägt meine zweite Stimme.'],
++[-1,'Sechs Hände am Tor. Und hier, unter dem abgeplatzten Gold, der Abdruck eines Handschuhs.','Jemand hat den Namen darunter ausgemeißelt. In den Kerben steckt derselbe Sand wie in Nadirs Glas.'],
++[13,'Bleib stehen. Zähl mit mir. Ein Schritt, zwei, drei …','Vier. Dabei bewegen wir uns gar nicht.','Meine Tochter hat immer so an die Tür geklopft. Die Schlucht gibt mir das Geräusch zurück.'],
++[-1,'Drei Stege aus Salz. Auf dem mittleren liegt ein Stück blaues Glas.','Ich halte es ans Ohr. Erst die Brandung. Dann klopft jemand viermal von innen.'],
++[2,'Du trägst die halbe Küste in deiner Tasche. Gib mir das Glas.','Erst will ich wissen, wessen Namen ihr entfernt habt.','Ich war es, der den Meißel hielt. Geh mit mir zum Sonnenplatz. Dort darf ich dich prüfen.'],
++[2,'Welche Farbe hat die Sonne im Schatten?','Frag mich nach dem Kampf noch einmal. Wenn ich gewinne, beantwortest du dafür meine Frage.','Abgemacht. Meine Sonnensphinxe tragen beim Einzug einen Schild. Achte auf die fünfte Sekunde.'],
++[14,'Sieh mir auf die Stirn. Wenn das Zeichen umspringt, spricht die andere Stimme.','Ich höre sie. Sie kennt die Namen aller siebzehn Verschwundenen.','Dann ruf sie zurück. Und wenn ich springe, folge dem goldenen Ring!']]
++const sandAfter=[
++[13,'Als der Deckel zufiel, hat drüben in Qamis eine Glocke geläutet.','Eine Warnung?','Die Mittagszählung. Komm. Heute fehlen uns jede Menge Leute.'],
++[13,'Die Schatten kamen von beiden Seiten. Trotzdem hat eine Laterne weitergebrannt.','Die kleine blaue?','Die gehört meiner Tochter. Sie ist zum Basar gelaufen, um Hilfe zu holen.'],
++[-1,'Die Stände sind leer. Das Glas zittert in meiner Hand.','Als ich den Korken löse, läuft der Sand gegen den Wind zur Oase.'],
++[14,'Meine zweite Stimme ist entkommen. Sie ist bei den Ruinen.','Wie erkenne ich sie?','Sie antwortet dir, bevor du fragst. Und sie hat eine Schwäche für vergessene Namen.'],
++[2,'Ja. Es waren sieben.','Ich hatte die Frage noch gar nicht gestellt. Wo bist du?','Beim Turm. Was du hier hörst, ist nur ein Echo.'],
++[13,'Wieder vier Schläge. Diesmal von der anderen Seite der Schlucht.','Der Wind weht vom Salzsee her. Ich gehe voraus.','Und ich bringe die Laternen. Alle siebzehn.'],
++[13,'Im Glas sehe ich meine Tochter. Sie malt etwas auf die Scheibe.','Einen Kreis mit Strahlen. Sie zeigt uns den Sonnenturm.','Dann soll sie mich auch sehen. Ich lasse das Licht an.'],
++[2,'Die Scheibe dreht sich wieder. Der Fleck in ihrer Mitte bleibt.','Eine Sphinx. Sie hält etwas zwischen den Zähnen.','Gewinne die Prüfung. Dann können wir gemeinsam ihren Kiefer öffnen.'],
++[2,'Nun? Welche Farbe?','Blau. Die Farbe einer Laterne, die weiterleuchtet, wenn die Sonne verschwindet.','Eine gute Antwort. Wir haben den Siebten allein am Tor zurückgelassen. Dahinter wartet die Sphinx.'],
++[13,'Viermal hat es geklopft. Als ich geöffnet habe, stand meine Tochter vor mir. Die anderen sechzehn sind auch da.','Und im Maul der Sphinx lag dieser Brief. Die Tinte ist fast fort.','Hier unten kann man es noch lesen. „An die Wache am Azurmeer.“']]
++const sandInfo=[
++['Brunnenwacht','Skarabäen tragen Panzer. Die Wurzelwelle bricht sie und hält Gegner zwei Sekunden fest.','Wurzelwelle','Kein Durchbruch'],
++['Laternengasse','Auf dem stürmischen Ast beschleunigen Schatten. Das Licht bremst beide Wege und trifft alle Gegner.','Laternenlicht','Beide Fallenpositionen nutzen'],
++['Singender Sand','Träger heilen ihre Nachbarn. Läute die Marktglocke, um alle Träger zu treffen und die Heilung zu stoppen.','Marktglocke','Mindestens 16 Leben behalten'],
++['Doppelsonne','Spiegelbilder nehmen nur 25 % Schaden. Ein Stein im Wasser löst sie auf.','Kieselwurf','Vier Spiegelbilder auflösen'],
++['Das siebte Siegel','Dein Siegel verdoppelt für vier Sekunden den Schaden gegen die gepanzerten Wächter.','Siegel öffnen','Drei Wächter im offenen Siegel besiegen'],
++['Vier Schläge','Jeder Echojäger hinterlässt beim Tod einen schnellen Nachhall. Schweigen verhindert das.','Schweigen','Sechs Echos verhindern'],
++['Salzbruch','Drei Wege, eine Verteidigung. Ein Salzstoß wirft alle Gegner auf dem gewählten Fallenweg zurück.','Salzstoß','Alle drei Fallenpositionen nutzen'],
++['Sonnenfinsternis','Heiler und Spiegelbilder ziehen gemeinsam ein. Sonnenlicht enttarnt die Bilder und unterbindet Heilung.','Sonnenlicht','Ohne Nova siegen'],
++['Sonnenplatz','Sonnenbruch bricht feindliche Schilde und erhöht deinen Schaden um 35 %. In Runde 3, 6 und 9 marschiert eine geschützte Sonnensphinx voran. Nach fünf Sekunden trifft Sonnenfeuer beide Seiten.','Sonnenbruch','Mit mindestens 12 Leben gewinnen'],
++['Schatten-Sphinx','Nur das angezeigte Element trifft voll. Der Spiegel passt alle Treffer vier Sekunden lang an die Glyphe an, hält die Sphinx fest und vertreibt den Sturm.','Spiegel','Beide Siegel rechtzeitig brechen']]
++const qIndex=()=>g.c===1?(g.D?8:g.i-10):-1
++function qScene(i,end){
++let [guest,...words]=(end?sandAfter:sandScenes)[i-10]
++let duo=words.map((a,j)=>[guest<0||j%2?0:guest,a])
++if(end&&i===19)duo.push([9,chronicle[2]])
++return {guest,duo}}
++function qBook(){popup('Nadirs Laternen','<p>Erfülle beim Sieg das Ziel des Ortes, um eine Laterne zu entzünden.</p>'+sandInfo.map(([name,,,goal],j)=>'<div class="rule">'+(save.lights?.[j]?'☀ ':'◇ ')+label(j+10)+'<br>'+goal+'</div>').join(''),btn('Zurück','dlg.close()','wide'))}
++function qWon(){let n=g.score||0,h=g.team[0].hp
++return [h===20,g.traps===3,h>=16,n>=4,n>=3,n>=6,g.traps===7,!g.novaUsed,h>=12,g.brokenSeals>=2&&!g.cursed][qIndex()]}
++function qOn(){return g.sunEnd>g.t}
++function qStorm(){return g.phase&&g.c===1&&g.clock%9>7&&!qOn()}
++function qPanel(){
++let j=qIndex(),[title,info,name,goal]=sandInfo[j],cd=Math.ceil(g.sunReady-g.t)
++if(!g.active)return (g.D?'':qPlan())+'<div class="rule">'+title+' · '+info+(g.i>=0?'<br>☀ '+goal:'')+'</div>'+(!g.D&&g.w===2&&!g.deal?'<small>Nadirs Vorrat · ohne Auswahl erhältst du die kürzere Abklingzeit</small><div class="row">'+btn('80 Mana','qGift(1)')+btn('Kürzere Abklingzeit','qGift(2)')+'</div>':'')
++return '<div class="row">'+btn(name+(qOn()?' · aktiv':cd>0?' · '+cd+' s':''),'qCast()','gold',cd>0)+(g.phase?'<small>'+warning()+' · '+Math.ceil(6-g.clock%6)+' s</small>':'')+'</div>'}
++function qGift(n){if(g.deal||g.active||g.w!==2||g.D)return;g.deal=n;if(n===1)g.team[0].mana+=80;ui();checkpoint()}
++function qCast(){
++if(!g.active||g.sunReady>g.t||g.end)return
++let j=qIndex();g.sunReady=g.t+(g.deal===2?9:14);g.sunEnd=g.t+(j===0?2:4)
++for(let m of g.mon)if(!m.s&&m.hp>0){
++ if(j===0)m.shell=0
++ if(j===1){m.slow=g.t+3;m.factor=.4;strike(m,38,0)}
++ if(j===2&&m.q==='h')strike(m,125,0)
++ if((j===3||j===7)&&m.q==='m'){m.hp=0;g.score++}
++ if(j===6&&leg(m)?.ch===(g.trap??g.hot))m.d=Math.max(0,m.d-95)
++ if(j===8)m.ward=0
++ g.shot.push({x:200,y:40,b:m.x,e:m.y,col:'#ffcf69',life:.4})}
++ping(673);ui()}
++const qNames={s:'Skarabäus',h:'Krugträger',m:'Spiegelbild',e:'Echojäger',r:'Nachhall',w:'Grabwache',f:'Sandläufer'}
++const qOrder=['fsfsf','ffssf','fhfsfh','fmfsmm','swfsw','efese','fswffh','mhfsmw','','shfewm']
++function qSpawn(){
++let j=qIndex(),q=qFoe(j,g.w,g.spawn,g.amount)
++
++let big=q==='w',m=enemy(0,{q,tank:big,fast:q==='f',k:2,speed:big?23:q==='f'?49:q==='m'?43:33,shell:q==='s'?3:0})
++m.hp=m.max=(40+j*2+g.w*15)*(g.hard?1.24:1)*(big?1.95:q==='m'?.64:q==='f'?.76:1)
++if(q==='m'&&qOn()&&(j===3||j===7)){m.hp=0;g.score++}if(big&&g.spawn===g.amount-1&&g.w===g.max&&!g.phase){m.hp=m.max=m.hp*1.6;m.elite=true}}
++function qMove(m,dt){
++let j=qIndex()
++if(j===0&&qOn()||m.boss&&(qOn()||g.jumpAt>g.t))return 0
++if(m.q==='h'&&!(qOn()&&(j===2||j===7))&&m.hp>0)for(let a of g.mon)if(a!==m&&!a.boss&&a.hp>0&&dist(m,a)<65)a.hp=Math.min(a.max,a.hp+dt*6)
++return 1}
++function qDeath(m){
++if(m.q==='w'&&qIndex()===4&&qOn())g.score++
++if(m.q==='e'){if(qIndex()===5&&qOn())g.score++;else enemy(0,{q:'r',lane:m.lane,d:Math.max(0,m.d-26),hp:29,speed:53,tank:false,fast:true})}}
++function qBossTick(b,phase){
++if(phase>g.phase){g.landing=phase===2?.67:.12;g.jumpAt=g.t+2}
++if(g.jumpAt&&g.t>=g.jumpAt){b.d=g.paths[0].len*g.landing;g.jumpAt=0;for(let j=0;j<5;j++)enemy(0,{q:'s',hp:50,speed:42,shell:1,d:14*j,tank:false})}}
++function qSky(){
++let h=ctx;if(qOn()){h.save();h.globalAlpha=.18;let r=120*(g.sunEnd-g.t);circle(200,245,r,'#ffd77b',12);h.restore()}
++if(g.active&&g.phase&&g.clock%9>5&&g.clock%9<=7&&!qOn()){rect(0,240,400,110,'#ffb33020');rect(0,240,400,2,'#ffca6980');rect(0,348,400,2,'#ffca6980');rect(120,286,160,20,'#251422d0');textAt('Sandsturm in '+Math.ceil(7-g.clock%9)+' s',200,296,'#ffd583',13)}if(g.jumpAt>g.t){let v=pos(g.paths[0],g.landing*g.paths[0].len);circle(v.x,v.y,27+Math.sin(g.t*12)*3,'#ffb137',4);textAt('Sprung · '+Math.ceil(g.jumpAt-g.t),v.x,v.y-33,'#fff2a1',13)}
++if(g.c===1&&g.active&&forks[g.i])for(let p of g.paths)for(let l of p.legs)if(l.ch===g.hot)for(let j=0;j<17;j++){let v=pos(p,l.from+(l.to-l.from)*((g.t*.24+j*.067)%1));rect(v.x-12+Math.sin(j)*9,v.y,16,1.8,'#ffdb85b0')}}
++function qFigure(m,x,y){
++let h=ctx,t=g.t*5+m.id,b=m.boss,k=m.q,sz=b?1.9:m.elite?1.45:k==='w'?1.2:k==='r'?.62:.87
++h.save();h.translate(x,y);h.scale(sz,sz);oval(0,8,15,5,'#31173166');h.translate(0,Math.sin(t)*2)
++let gold='#ffcf70',ink='#21122e',eye=m.flash>g.t?'#ffffff':'#78fbff'
++let f=h.createLinearGradient(-8,-11,6,9);f.addColorStop(0,'#b06ad0');f.addColorStop(.4,'#53276d');f.addColorStop(1,'#190f31')
++if(k==='m'){aura(0,0,23,eye);h.globalAlpha=.72}
++if(b){
++for(let s of [-1,1]){h.save();h.scale(s,1);poly([4,-2,19,-13,15,4,5,8],f,gold);oval(7,7,5,3,gold);poly([0,-16,10,-16,14,2,7,0,0,-8],gold,ink);for(let i=0;i<4;i++)line({x:8+i*.8,y:-12+3*i},{x:11+i*.7,y:-11+3*i},ink,1.5);h.restore()}
++oval(0,-6,8,9,ink);seal(0,-14,3,colors[Math.floor(g.clock/6)%2]);poly([-3,-3,3,-3,0,0],gold)
++}else if(k==='s'){
++for(let s of [-1,1])for(let j=-1;j<2;j++){let yy=j*6+Math.sin(t*3+j)*2;line({x:s*6,y:0},{x:s*13,y:yy},ink,3);circle(s*13,yy,1.5,gold)}
++oval(0,0,10,12,ink);oval(0,2,9,9,f);line({x:0,y:-4},{x:0,y:11},gold,1.4);if(m.shell)circle(0,0,12,gold,2)
++}else{
++poly([-13,10,-9,-8,0,-16,9,-8,13,10,0,6],f,ink);oval(0,-5,8,6,ink)
++if(k==='w'){poly([-10,-8,-12,-17,0,-11,12,-17,10,-8],gold,ink);seal(0,5,6,gold)}
++if(k==='h'){aura(10,1,16,'#7aff83');oval(10,1,6,8,'#50ce88');rect(6,-8,8,3,gold)}
++if(k==='e')for(let j of [-1,1])circle(12*j,1,4,'#ff9775',2)
++if(k==='m')seal(0,5,4,eye)}
++for(let s of [-1,1])oval(3*s,-5,1.9,1.3,eye)
++h.restore()
++let r=b?30:14*sz;rect(x-r,y-21*sz-2,r*2,4,ink);rect(x-r,y-21*sz-2,r*2*Math.max(0,m.hp/m.max),3,'#ff786c')}
++function qFoe(j,w,n,total){
++ if(n===total-1&&w===g.max&&j!==9)return 'w'
++ let a=qOrder[j]
++ if(w>=4&&n%5===3&&j!==3&&j!==5)return j===0?'s':j===1?'f':j===4?'w':'h'
++ return a[(n+w-1)%a.length]}
++function qPlan(){
++let w=g.w+1,total=5+w*2,units={}
++for(let n=0;n<total;n++){let key=qFoe(qIndex(),w,n,total);units[key]=(units[key]||0)+1}
++return '<small>'+Object.entries(units).map(([k,n])=>n+' × '+qNames[k]).join(' · ')+(w===g.max?g.i===19?' · Schatten-Sphinx':' · Elitewache':'')+'</small>'}
++
+ home();requestAnimationFrame(frame)
+ function ornament(p){
+ const u=p.u,x=p.x,y=p.y-3,c=colors[u.k],f=Math.sin(g.t*5+x)*2

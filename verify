@@ -1,0 +1,14 @@
+const assert=require('node:assert')
+assert.equal(story.length,70);assert.equal(places.length,70);assert.equal(routes.length,70)
+const fake=new Proxy({},{get:(o,k)=>o[k]||(()=>{})})
+stub.getContext=()=>require('@napi-rs/canvas').createCanvas(800,1000).getContext('2d')
+save.fx=false
+for(let i=0;i<70;i++){
+start(i,i%10==8,0,Math.floor(i/10)+1)
+g.sel=1;ui();act(0);assert(g.pads[1].u)
+let spent=g.pads[1].u.paid,old=g.team[0].mana;act(-1);assert.equal(g.team[0].mana,old+Math.floor(.7*spent));act(0)
+if(i%10==9)g.w=g.max-1
+wave();step(.05);draw();checkpoint();let snapshot=JSON.parse(localStorage.amedina3).run;assert.equal(snapshot.w,g.w);mount(snapshot);draw()
+g.team[0].hp=0;step(.01);assert(g.end)
+}
+console.log("70 render, economy, snapshot, loss checks passed")
