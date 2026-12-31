@@ -1,0 +1,12 @@
+../game.js {
+  missions: 70,
+  paths: 120,
+  player: 575,
+  opponent: 56,
+  clicks: 2524,
+  arrows: 2580,
+  previews: 2524,
+  frames: 560,
+  issues: 0
+}
+70/70: matching geometry and selection results, guide ON/OFF checked.
