@@ -1,7 +1,0 @@
-const {createCanvas,loadImage}=require('@napi-rs/canvas'),fs=require('fs')
-;(async()=>{let canvas=createCanvas(1080,120),h=canvas.getContext('2d')
-for(let [n,i] of [14,18,36,37].entries())art[85+n]=await loadImage('art'+i+'.jpg')
-for(let n=0;n<9;n++){
-let str=bust(n),p=Array.from(str.matchAll(/--[wxy]:(-?[.0-9]+)/g),m=>Number(m[1]))
-let a=art[[85,87,88,87,87,88,88,86,86][n]],w=100*a.width/p[0];h.drawImage(a,(a.width-w)*p[1]/100,(a.height-w)*p[2]/100,w,w,120*n,0,120,120)}
-fs.writeFileSync('roster.jpg',canvas.toBuffer('image/jpeg',96))})()

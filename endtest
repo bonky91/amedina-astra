@@ -1,8 +1,0 @@
-const assert=require('node:assert')
-save.fx=false
-for(let n of [1,2]){
-start(69);finish(true);while(scene)speak(1)
-ending(n);assert.equal(scene.duo.length,4);while(scene)speak(1);assert.equal(save.ending,n)
-journal(6,69);ending(n,true);exitScene()
-}
-console.log("both endings passed")

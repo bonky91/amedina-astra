@@ -1,1 +1,0 @@
-const stub={style:{},dataset:{},querySelectorAll(){return []},addEventListener(){},showModal(){},close(){},getContext(){return {scale(){}}}},window={},document={...stub,querySelector(){return stub}},localStorage={},art=[],music={},requestAnimationFrame=()=>{},scrollTo=()=>{};

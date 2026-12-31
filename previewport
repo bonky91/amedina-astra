@@ -1,6 +1,0 @@
-const {createCanvas,loadImage}=require('@napi-rs/canvas'),fs=require('fs')
-;(async()=>{save.fx=false;start(0);let cv=createCanvas(1200,1500),img=await loadImage(fs.readdirSync('generated_images').map(f=>'generated_images/'+f).find(f=>f.includes('exec-4ed')))
-ctx=cv.getContext('2d');ctx.scale(3,3);g.team[0].mana=1500
-for(let [n,t] of [[1,1],[4,2],[5,0],[7,1]])buy(g.pads[n],0,t)
-g.w=4;wave();for(let j=0;j<244;j++)step(.05)
-draw();ctx.globalCompositeOperation='destination-over';ctx.drawImage(img,0,0,400,500);fs.writeFileSync('Veluna.jpg',cv.toBuffer('image/jpeg',96));console.log(g.mon.length,g.shot.length)})()

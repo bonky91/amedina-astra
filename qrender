@@ -1,3 +1,0 @@
-python make14
-cat sim game.js view14 > render14; node render14
-montage out/q1?.jpg -geometry 200x250+1+1 -tile 5x2 -background '#141122' pre14.jpg

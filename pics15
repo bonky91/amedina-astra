@@ -1,6 +1,0 @@
-set -e
-python make15
-cat sim game.js view15|sed "s/plateArt=typeof Image.*$/plateArt=null,lords=null/;s/const plateArt=null/let plateArt=null/;s/plateArt.src=art\[90\];lords.src=art\[92\]//;s/;(async()=>{for/;(async()=>{plateArt=await loadImage('dais.webp');lords=await loadImage('kings.webp');for/" >render15
-node render15
-montage out/z1?.jpg -geometry 200x250+1+1 -tile 5x2 q15.jpg
-montage out/z[2-6]?.jpg -geometry 118x148+1+1 -tile 10x5 world15.jpg

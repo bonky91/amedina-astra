@@ -1,4 +1,0 @@
-<style>
-.heroFace:before{display:none}.voice{display:block;position:absolute;opacity:0;aspect-ratio:3.1;border-radius:22% 22% 55% 52% / 25% 25% 90% 90%;background:radial-gradient(ellipse at 50% 120%,#a6534e 0 34%,transparent 42%),linear-gradient(#452324 4%,#eacfae 10% 18%,#3c1419 27%,#240e16);box-shadow:0 .7px 1.5px #6f282585;transform-origin:50% 18%}
-.maskLight{left:50%;top:34%;width:32%;background:radial-gradient(ellipse,#efffff,transparent 70%);mix-blend-mode:screen;filter:blur(3px)}
-</style>

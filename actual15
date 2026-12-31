@@ -1,4 +1,0 @@
-const {createCanvas,Image}=require('@napi-rs/canvas'),fs=require('fs'),assert=require('node:assert')
-class Audio{pause(){} play(){return Promise.resolve()}}
-const stub={style:{},dataset:{},querySelectorAll(){return []},addEventListener(){},showModal(){},close(){},getContext(){return createCanvas(1200,1500).getContext('2d')}},
-window={},document={...stub,head:{appendChild(){}},querySelector(){return stub},createElement(t){return t==='canvas'?createCanvas(1200,1500):{}}},localStorage={},requestAnimationFrame=()=>{},scrollTo=()=>{};

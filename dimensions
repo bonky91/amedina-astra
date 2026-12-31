@@ -1,1 +1,0 @@
-python make15; cat sim game.js dims > d15; node d15

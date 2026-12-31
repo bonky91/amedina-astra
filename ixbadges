@@ -1,6 +1,0 @@
-const feats=split('Besiege den Gezeitenpanzer ohne Kristallnova.|Nutze Glühpollen und schließe mit 20 Leben ab.|Töte sechs Steinwächter mit zerbrochener Rüstung.|Halte mindestens fünf Gegner mit einem Glockenschlag auf.|Stoße vier Gegner mit einer Flut zurück.|Löse mit Löschregen eine aktive Sperre.|Verhindere fünf Käferteilungen.|Verbrenne vier Saaten vor dem Keimen.|Gewinne das Duell mit mindestens 15 Leben.|Besiege den Baumhüter, ohne dass sein Siegel auslöst.')
-function feat(){if(g.i<0||g.i>9)return false
-return [!g.novaUsed,g.casts>0&&g.team[0].hp>=20,g.broken>=6,g.stunCount>=5,g.pushed>=4,g.rescued,g.prevented>=5,g.burns>=4,g.team[0].hp>=15,!g.cursed][g.i]}
-function ixGuide(){
-let n=Object.keys(save.leaves||{}).length
-popup('Yaras Feldbuch','<div class="tag">Smaragdblätter · '+n+' / 10</div><p>Für jedes freiwillige Ziel erhältst du beim Sieg ein Blatt. Die Ziele kannst du beim erneuten Spielen nachholen.</p>'+feats.map((f,i)=>'<div class="rule">'+(save.leaves?.[i]?'◆ ':'◇ ')+label(i)+'</div><small>'+f+'</small>').join('')+'<h3>Spuren lesen</h3><p>Hellblaue Irrlichter werden im Nebel durchsichtig. Goldene Panzer schlucken Schaden, grüne Kreuze zeigen Heiler an. Orange Flügel warnen vor Betäubung. Rosa Käfer tragen Larven, grüne Samenkapseln bringen Verstärkung.</p>',btn('Zurück','dlg.close()','wide'))}
