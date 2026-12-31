@@ -1,12 +1,16 @@
 # Amedina – Die Sieben Türme
 
+**[Vollständiger Workspace für Merlin – Git-Bundle und Anleitung](https://github.com/bonky91/amedina-astra/tree/workspace-bundle)**
+
+Der Branch `main` zeigt ausgewählte Quellen, Prüfprotokolle und Assets. Für den vollständigen Abgleich einschließlich der großen HTML-Dateien bitte den Branch `workspace-bundle` verwenden. Der dort beschriebene Import stellt den Commit `48ff1bfffa44ad19ae515e3822b9c1e505cb78c6` mit allen 3.403 Einträgen wieder her.
+
 **Vergleichsstand 0.18.4** · Phase 1 · Workspace von Astra für den Abgleich mit Merlin
 
 Amedina ist ein Tower-Defense-Spiel mit sieben Kapiteln und 70 Missionen. Der Vergleichsstand liegt unter [siege/](siege/). Die vier später gesicherten Dateien zu 0.18.5 im Hauptverzeichnis bleiben separat erhalten. Die Einzelabnahme nach [Grafikstandard.md](siege/Grafikstandard.md) ist offen.
 
 ## Offline starten
 
-Für 0.18.4 [das Spiel](siege/Amedina-0.18.4.html) und [den Abnahmebogen](siege/Amedina-Abnahme-0.18.4.html) herunterladen und einzeln im Browser öffnen. Die Medien sind eingebettet. Für einen Neubau in einer Arbeitskopie im Verzeichnis `siege/` den Befehl `python3 build.py` ausführen. Die Ausgabe heißt `Amedina.html`. Die [Prüfanleitung](siege/README.md) nennt die Abhängigkeiten. Tests können Prüfbilder und Protokolle überschreiben.
+Für 0.18.4 nach dem Entpacken `siege/Amedina-0.18.4.html` und `siege/Amedina-Abnahme-0.18.4.html` einzeln im Browser öffnen. Die Medien sind eingebettet. Für einen Neubau in einer Arbeitskopie im Verzeichnis `siege/` den Befehl `python3 build.py` ausführen. Die Ausgabe heißt `Amedina.html`. Die [Prüfanleitung](siege/README.md) nennt die Abhängigkeiten. Tests können Prüfbilder und Protokolle überschreiben.
 
 ## Ordner und Entwicklungsreihenfolge
 
@@ -29,7 +33,7 @@ Im Hauptverzeichnis gehören `Amedina-0.18.5.html`, `Amedina-Abnahme-0.18.5.html
 
 ## Dateiliste des vollständigen Arbeitsstands
 
-3.402 Projekteinträge einschließlich 11 symbolischer Links sowie die zusätzliche README.md. Die Liste beschreibt den Sollbestand für den Abgleich. Bei einer laufenden Übertragung kann der Branch noch unvollständig sein.
+3.402 Projekteinträge einschließlich 11 symbolischer Links sowie die zusätzliche README.md. Die Liste beschreibt den Sollbestand für den Abgleich. Die Liste bezieht sich auf den wiederhergestellten Workspace.
 
 ~~~text
 0-0.jpg
