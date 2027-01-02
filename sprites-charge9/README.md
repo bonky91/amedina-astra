@@ -2,7 +2,7 @@
 
 ## Charge 9 · Duell
 
-Erste Teillieferung mit 22 Sprite-Sheets, 22 Icons und 22 Laufvorschauen. Die Türme folgen im selben Branch.
+43 Sprite-Sheets, 43 Icons und 22 Laufvorschauen für die Duell-Ansicht.
 
 **Verwendung**  
 Alle Sprite-Sheets sind transparente RGBA-PNGs mit 1536 × 640 px. Die 12 Spalten und 5 Zeilen enthalten Zellen von 128 × 128 px. Das Icon ist jeweils ein pixelgenauer Ausschnitt der ersten Idle-Zelle in Originalgröße. Die Figuren blicken nach rechts.
@@ -59,10 +59,51 @@ Grundlage ist das Konzeptbuch vom 30. Dezember 2026, Kapitel 6, insbesondere die
 
 Die fünf Flieger sind Lianen-Affe, Sturmkrähe, Sonnenfalke, Geist und Splitterfalke. Bei den übrigen Einheiten reicht ein Körperteil oder das zugehörige Element bis y = 114. Beim Kettengeist ist es die Kette, beim Tiefsee-Angler die untere Flosse und beim Sturmrufer die Windhose.
 
+## Teil B · 21 Duelltürme
+
+Die drei Stufen jeder Familie messen in der Idle-Zeile **98, 105 und 111 Pixel**. Das entspricht rund 77 %, 82 % und 87 % der Zellenhöhe. Die erste Stufe zeigt den Grundkörper, die zweite vergrößert die seitlichen Verstärkungen und die dritte erweitert die Krone und die äußeren Aufbauten. In Zeile 4 reißen die Oberflächen auf. In Zeile 5 brechen die Aufbauten auseinander, während der Sockel an Ort und Stelle bleibt.
+
+Die Vorlagen stehen in Kapitel 5 des Konzeptbuchs. Blatt 1 auf Seite 8 zeigt den smaragdenen, topasenen, azurenen und amethystenen Turm. Blatt 2 auf Seite 9 zeigt den silbernen und den goldenen Turm sowie Castrum Nocturnus. Für die neutrale Kristallfraktion gibt es auf diesen Seiten keine eigene Turmabbildung. Die drei Kristallstufen sind daher aus den weißen Splittern des Kristallblatts auf Seite 14 und den Stufenmerkmalen aus dem Auftrag abgeleitet. Ihre exakte Übereinstimmung mit einem separaten Turmblatt ist offen.
+
+| Element | Erkennungsmerkmale und Ausbau | Aktion |
+|---|---|---|
+| Kristall | Helles Prisma, seitliche Splitter, vielteilige Kristallkrone | Einzelne Splitter und gefächerte Salven |
+| Natur | Gewundene Stämme, Moos, Holzgalerien, Laternen, Smaragdkrone | Eine Ranke oder zwei peitschende Ranken |
+| Blitz | Dunkles Mauerwerk mit Spitzbögen, Flanken und Amethystspitzen | Blitz und verzweigter Mehrfachschlag |
+| Wasser | Heller Stein, blaue Kristallkrone, Wasserauslässe und seitliche Türmchen | Wasserstrahl und stärkerer Schwall |
+| Sand/Sonne | Runde Sandsteinstufen, Topase, aufrechte Sonnenscheibe | Gebündelter Sonnenstrahl und seitliche Strahlen |
+| Licht/Zeit | Weiß und Gold, Uhrscheibe, barocke Säulen und flankierende Kuppeln | Rotierender Zeitimpuls mit einem oder zwei Ringen |
+| Wind/Wolken | Silberne Wendeltreppe, rotierende Windradsegel, seitliche Spitzen | Böe und mehrschichtiger Wirbel |
+
+| Objekt | Icon · 128 × 128 | Sheet · 1536 × 640 | Fußpunkt | Unterkante |
+|---|---|---|---|---|
+| Kristall · Stufe 1 | [![Icon](icon-turm-kristall-1.png)<br>icon-turm-kristall-1.png](icon-turm-kristall-1.png) | [sprite-turm-kristall-1.png](sprite-turm-kristall-1.png) | (64, 115) | y = 114 |
+| Kristall · Stufe 2 | [![Icon](icon-turm-kristall-2.png)<br>icon-turm-kristall-2.png](icon-turm-kristall-2.png) | [sprite-turm-kristall-2.png](sprite-turm-kristall-2.png) | (64, 115) | y = 114 |
+| Kristall · Stufe 3 | [![Icon](icon-turm-kristall-3.png)<br>icon-turm-kristall-3.png](icon-turm-kristall-3.png) | [sprite-turm-kristall-3.png](sprite-turm-kristall-3.png) | (64, 115) | y = 114 |
+| Natur · Stufe 1 | [![Icon](icon-turm-natur-1.png)<br>icon-turm-natur-1.png](icon-turm-natur-1.png) | [sprite-turm-natur-1.png](sprite-turm-natur-1.png) | (64, 115) | y = 114 |
+| Natur · Stufe 2 | [![Icon](icon-turm-natur-2.png)<br>icon-turm-natur-2.png](icon-turm-natur-2.png) | [sprite-turm-natur-2.png](sprite-turm-natur-2.png) | (64, 115) | y = 114 |
+| Natur · Stufe 3 | [![Icon](icon-turm-natur-3.png)<br>icon-turm-natur-3.png](icon-turm-natur-3.png) | [sprite-turm-natur-3.png](sprite-turm-natur-3.png) | (64, 115) | y = 114 |
+| Blitz · Stufe 1 | [![Icon](icon-turm-blitz-1.png)<br>icon-turm-blitz-1.png](icon-turm-blitz-1.png) | [sprite-turm-blitz-1.png](sprite-turm-blitz-1.png) | (64, 115) | y = 114 |
+| Blitz · Stufe 2 | [![Icon](icon-turm-blitz-2.png)<br>icon-turm-blitz-2.png](icon-turm-blitz-2.png) | [sprite-turm-blitz-2.png](sprite-turm-blitz-2.png) | (64, 115) | y = 114 |
+| Blitz · Stufe 3 | [![Icon](icon-turm-blitz-3.png)<br>icon-turm-blitz-3.png](icon-turm-blitz-3.png) | [sprite-turm-blitz-3.png](sprite-turm-blitz-3.png) | (64, 115) | y = 114 |
+| Wasser · Stufe 1 | [![Icon](icon-turm-wasser-1.png)<br>icon-turm-wasser-1.png](icon-turm-wasser-1.png) | [sprite-turm-wasser-1.png](sprite-turm-wasser-1.png) | (64, 115) | y = 114 |
+| Wasser · Stufe 2 | [![Icon](icon-turm-wasser-2.png)<br>icon-turm-wasser-2.png](icon-turm-wasser-2.png) | [sprite-turm-wasser-2.png](sprite-turm-wasser-2.png) | (64, 115) | y = 114 |
+| Wasser · Stufe 3 | [![Icon](icon-turm-wasser-3.png)<br>icon-turm-wasser-3.png](icon-turm-wasser-3.png) | [sprite-turm-wasser-3.png](sprite-turm-wasser-3.png) | (64, 115) | y = 114 |
+| Sand/Sonne · Stufe 1 | [![Icon](icon-turm-sand-1.png)<br>icon-turm-sand-1.png](icon-turm-sand-1.png) | [sprite-turm-sand-1.png](sprite-turm-sand-1.png) | (64, 115) | y = 114 |
+| Sand/Sonne · Stufe 2 | [![Icon](icon-turm-sand-2.png)<br>icon-turm-sand-2.png](icon-turm-sand-2.png) | [sprite-turm-sand-2.png](sprite-turm-sand-2.png) | (64, 115) | y = 114 |
+| Sand/Sonne · Stufe 3 | [![Icon](icon-turm-sand-3.png)<br>icon-turm-sand-3.png](icon-turm-sand-3.png) | [sprite-turm-sand-3.png](sprite-turm-sand-3.png) | (64, 115) | y = 114 |
+| Licht/Zeit · Stufe 1 | [![Icon](icon-turm-licht-1.png)<br>icon-turm-licht-1.png](icon-turm-licht-1.png) | [sprite-turm-licht-1.png](sprite-turm-licht-1.png) | (64, 115) | y = 114 |
+| Licht/Zeit · Stufe 2 | [![Icon](icon-turm-licht-2.png)<br>icon-turm-licht-2.png](icon-turm-licht-2.png) | [sprite-turm-licht-2.png](sprite-turm-licht-2.png) | (64, 115) | y = 114 |
+| Licht/Zeit · Stufe 3 | [![Icon](icon-turm-licht-3.png)<br>icon-turm-licht-3.png](icon-turm-licht-3.png) | [sprite-turm-licht-3.png](sprite-turm-licht-3.png) | (64, 115) | y = 114 |
+| Wind/Wolken · Stufe 1 | [![Icon](icon-turm-wind-1.png)<br>icon-turm-wind-1.png](icon-turm-wind-1.png) | [sprite-turm-wind-1.png](sprite-turm-wind-1.png) | (64, 115) | y = 114 |
+| Wind/Wolken · Stufe 2 | [![Icon](icon-turm-wind-2.png)<br>icon-turm-wind-2.png](icon-turm-wind-2.png) | [sprite-turm-wind-2.png](sprite-turm-wind-2.png) | (64, 115) | y = 114 |
+| Wind/Wolken · Stufe 3 | [![Icon](icon-turm-wind-3.png)<br>icon-turm-wind-3.png](icon-turm-wind-3.png) | [sprite-turm-wind-3.png](sprite-turm-wind-3.png) | (64, 115) | y = 114 |
+
 ## Selbstprüfung
 
-- Alle 22 Sheets wurden nach dem PNG-Export erneut eingelesen. 1320 Zellen geprüft, davon 924 belegt und 396 vollständig transparent. Oben, links und rechts bleibt in jeder Zelle ein transparenter Rand.
-- Die 17 bodengebundenen Motive erreichen in jedem belegten Bild y = 114. Die fünf Flieger enden in allen 210 Bildern spätestens bei y = 108. Die Zeilen 115 bis 127 sind überall transparent.
-- Alle 22 Icons stimmen in Farbe und Alpha mit der ersten Idle-Zelle überein. Alle 792 dekodierten GIF-Bilder wurden auf neutralem Grau mit der vergrößerten Laufzeile verglichen. Es gab keine Pixelabweichung.
+- Alle 43 Sheets wurden nach dem PNG-Export erneut eingelesen. 2580 Zellen geprüft, davon 1806 belegt und 774 vollständig transparent. Oben, links und rechts bleibt in jeder Zelle ein transparenter Rand.
+- Die 38 bodengebundenen Motive erreichen in jedem belegten Bild y = 114. Die fünf Flieger enden in allen 210 Bildern spätestens bei y = 108. Die Zeilen 115 bis 127 sind überall transparent.
+- Alle 43 Icons stimmen in Farbe und Alpha mit der ersten Idle-Zelle überein. Alle 792 dekodierten GIF-Bilder wurden auf neutralem Grau mit der vergrößerten Laufzeile verglichen. Es gab keine Pixelabweichung.
+- Die 21 Türme erreichen in den ersten vier Zeilen mindestens 96 px Höhe. In Zeile 5 sinken sie beim Einsturz bis auf die Trümmer zusammen.
 
 Die Prüfung erfolgte an den exportierten Grafiken. Die Einbindung und der Test im laufenden Spiel sind separat vorgesehen.
